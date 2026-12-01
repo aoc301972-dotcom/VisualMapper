@@ -98,7 +98,17 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
 #modal h2{margin:0 0 12px;font-size:17px}
 #modal textarea{width:100%;height:260px;border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:14px;line-height:1.6}
 #modal .foot{display:flex;gap:8px;justify-content:flex-start;margin-top:14px}
-#toast{position:fixed;bottom:42px;left:50%;transform:translateX(-50%) translateY(20px);background:#22223a;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:200;font-size:13px}
+#toast{position:fixed;bottom:42px;left:50%;transform:translateX(-50%) translateY(20px);background:#22223a;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:200;font-size:13px;max-width:80vw;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#toast.show.act{pointer-events:auto}
+#toast .tpath{direction:rtl;font-family:Consolas,monospace;font-size:12px;opacity:.85;word-break:break-all}
+#toast button{border:0;background:#5b5bd6;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#toast button.x{background:transparent;padding:4px 6px}
+#filepath{cursor:pointer;direction:rtl;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#filepath:hover{color:var(--acc);text-decoration:underline}
+.recent{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.recent .nm{font-weight:600}
+.recent .pt{direction:rtl;font-size:11px;color:var(--mut);word-break:break-all}
+.recent .grow{flex:1;min-width:0}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #ctx{min-width:200px}
 #zoomlbl{min-width:52px;text-align:center;direction:ltr}
@@ -175,6 +185,7 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
 
 <footer>
   <span id="stat"></span>
+  <span id="filepath" title="اضغط لفتح المجلد الذي يحتوي الملف"></span>
   <span class="grow"></span>
   <span id="hintbar">انقر مرتين على اللوحة لإضافة فكرة • اسحب الصور إلى اللوحة • Tab لإضافة فرع • Enter لإضافة شقيق</span>
 </footer>
@@ -185,6 +196,10 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
   <button data-act="open">📂 فتح… <span class="k">Ctrl+O</span></button>
   <button data-act="save">💾 حفظ <span class="k">Ctrl+S</span></button>
   <button data-act="saveAs">💾 حفظ باسم… <span class="k">Ctrl+Shift+S</span></button>
+  <hr>
+  <hr>
+  <button data-act="recent">🕘 الملفات الأخيرة…</button>
+  <button data-act="mapsFolder">📂 فتح مجلد الخرائط</button>
   <hr>
   <button data-act="importText">📝 إنشاء خريطة من نص / قائمة</button>
   <button data-act="tplMenu">🧩 القوالب الجاهزة</button>
@@ -778,7 +793,7 @@ function setDirty(v) {
   dirty = v; updateTitle();
   clearTimeout(autosaveTimer); autosaveTimer = setTimeout(doAutosave, 1500);
 }
-function updateTitle() { API.setTitle(`${doc.title || 'خريطة'}${dirty ? ' •' : ''} — رسّام الخرائط`); }
+function updateTitle() { try { updateStatus(); } catch (e) { } API.setTitle(`${doc.title || 'خريطة'}${dirty ? ' •' : ''} — رسّام الخرائط`); }
 window.__isDirty = () => dirty;
 
 /* ---------------- إنشاء العناصر ---------------- */
@@ -1500,11 +1515,11 @@ async function exportImage(type, opts = {}) {
   const scale = opts.scale || 3, transparent = !!opts.transparent;
   toast('جارٍ إنشاء الصورة…');
   try {
-    if (type === 'svg') { const { svg: s } = buildExportSVG(transparent); const p = await API.saveText(s, safeName('svg'), 'svg'); if (p) toast('تم الحفظ ✓'); return; }
+    if (type === 'svg') { const { svg: s } = buildExportSVG(transparent); const p = await API.saveText(s, safeName('svg'), 'svg'); if (!isErr(p) && p) savedToast(p, 'تم حفظ الرسم ✓'); return; }
     const r = await renderPNG(type === 'pdf' ? Math.max(scale, 3) : scale, transparent && type === 'png', type);
     const data = type === 'jpg' ? r.canvas.toDataURL('image/jpeg', .93) : r.canvas.toDataURL('image/png');
     const p = await API.saveImage(data, safeName(type), type);
-    if (p) toast(`تم الحفظ ✓  (${r.w}×${r.h} بكسل)`);
+    if (!isErr(p) && p) savedToast(p, `تم التصدير ✓ (${r.w}×${r.h} بكسل)`, true);
   } catch (e) { console.error(e); toast('تعذر التصدير: ' + e.message); }
 }
 async function copyImage() {
@@ -1541,16 +1556,17 @@ function loadSerialized(text, path) {
   dirty = !!(o.meta && o.meta.dirty); updateTitle();
 }
 async function save() {
-  if (currentPath && API.py) { const ok = await API.py.save_to_path(currentPath, serialize()); if (ok) { dirty = false; updateTitle(); doAutosave(); toast('تم الحفظ ✓'); return; } }
+  if (currentPath && API.py) { const ok = await API.py.save_to_path(currentPath, serialize()); if (ok) { dirty = false; updateTitle(); doAutosave(); savedToast(currentPath, 'تم حفظ الخريطة ✓'); return; } toast('تعذر الحفظ في المكان السابق، اختر مكاناً جديداً'); }
   return saveAs();
 }
 async function saveAs() {
   const p = await API.saveText(serialize(), safeName('vmap'), 'vmap');
-  if (p) { if (typeof p === 'string') currentPath = p; dirty = false; updateTitle(); doAutosave(); toast('تم الحفظ ✓'); }
+  if (isErr(p)) return;
+  if (p) { if (typeof p === 'string' && API.py) currentPath = p; dirty = false; updateTitle(); doAutosave(); savedToast(p, 'تم حفظ الخريطة ✓'); }
 }
 async function openDoc() {
   const go = async () => {
-    if (API.py) { const r = await API.py.open_doc(); if (r && r.content) { try { loadSerialized(r.content, r.path); toast('تم فتح الخريطة ✓'); } catch (e) { toast('تعذر فتح الملف: ' + e.message); } } }
+    if (API.py) { const r = await API.py.open_doc(); if (isErr(r)) return; if (r && r.content) { try { loadSerialized(r.content, r.path); toast('تم فتح الخريطة ✓'); } catch (e) { toast('تعذر فتح الملف: ' + e.message); } } }
     else $('#fileDoc').click();
   };
   if (dirty) confirmModal('هناك تغييرات غير محفوظة. هل تريد المتابعة وفتح ملف آخر؟', go); else go();
@@ -1620,11 +1636,41 @@ function exportTextDialog() {
   const t = outlineText();
   openModal(`<h2>📝 الخريطة كنص منظم</h2><textarea id="olOut" dir="auto" readonly>${esc(t)}</textarea><div class="foot"><button class="btn on" id="olCopy">📋 نسخ</button><button class="btn" id="olSave">💾 حفظ كملف</button><button class="btn" onclick="closeModal()">إغلاق</button></div>`);
   $('#olCopy').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('تم النسخ ✓'); } catch (e) { $('#olOut').select(); document.execCommand('copy'); toast('تم النسخ ✓'); } };
-  $('#olSave').onclick = async () => { const p = await API.saveText(t, safeName('txt'), 'txt'); if (p) toast('تم الحفظ ✓'); };
+  $('#olSave').onclick = async () => { const p = await API.saveText(t, safeName('txt'), 'txt'); if (!isErr(p) && p) savedToast(p, 'تم الحفظ ✓', true); };
 }
 let toastT;
-function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
-function updateStatus() { $('#stat').textContent = `${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة`; }
+function toast(m) { const t = $('#toast'); t.classList.remove('act'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+function fmtPath(p) { return String(p || '').split(/[\\/]+/).filter(Boolean).map(x => `<bdi>${esc(x)}</bdi>`).join(' <span style="opacity:.5">‹</span> '); }
+function isErr(r) { if (r && typeof r === 'object' && r.error) { openModal(`<h2>⚠️ تعذر إكمال العملية</h2><p style="line-height:1.8">حدث خطأ أثناء الحفظ أو الفتح:</p><p class="hint" style="direction:ltr;text-align:left">${esc(r.error)}</p><p class="hint">جرّب الحفظ في مجلد آخر مثل سطح المكتب، وتأكد أن الملف غير مفتوح في برنامج آخر.</p><div class="foot"><button class="btn on" onclick="closeModal()">حسناً</button></div>`); return true; } return false; }
+function savedToast(path, title, canOpen) {
+  if (!API.py || typeof path !== 'string') { toast(title); return; }
+  const t = $('#toast'); clearTimeout(toastT);
+  t.innerHTML = `<b>${esc(title)}</b><span class="tpath">${fmtPath(path)}</span><button data-t="folder">📂 فتح المجلد</button>${canOpen ? '<button data-t="open">👁️ فتح الملف</button>' : ''}<button class="x" data-t="x">✕</button>`;
+  t.classList.add('show', 'act');
+  t.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'folder') API.py.show_in_folder(path); if (b.dataset.t === 'open') API.py.open_file(path); t.classList.remove('show', 'act'); };
+  toastT = setTimeout(() => t.classList.remove('show', 'act'), 9000);
+  updateStatus();
+}
+async function recentDialog() {
+  if (!API.py) return toast('هذه الميزة تعمل في نسخة ويندوز');
+  const list = await API.py.recent_files(), info = await API.py.info();
+  openModal(`<h2>🕘 الملفات الأخيرة</h2>
+  ${list.length ? list.map((r, i) => `<div class="recent"><span style="font-size:26px">🗺️</span><div class="grow"><div class="nm">${esc(r.name)}</div><div class="pt">${fmtPath(r.folder)}</div><div class="hint">آخر تعديل: ${esc(r.time)}</div></div><button class="btn on" data-ro="${i}">فتح</button><button class="btn" data-rf="${i}" title="فتح المجلد">📂</button></div>`).join('') : '<p class="hint">لا توجد ملفات محفوظة بعد. اضغط «حفظ» لحفظ خريطتك الأولى.</p>'}
+  <p class="hint">📁 مجلد الخرائط الافتراضي:<br><span>${fmtPath(info.maps_dir)}</span></p>
+  <div class="foot"><button class="btn" id="rMaps">📂 فتح مجلد الخرائط</button><button class="btn" onclick="closeModal()">إغلاق</button></div>`);
+  $('#rMaps').onclick = () => API.py.open_maps_folder();
+  $('#modalBox').onclick = async e => {
+    const o = e.target.closest('[data-ro]'), f = e.target.closest('[data-rf]');
+    if (f) API.py.show_in_folder(list[+f.dataset.rf].path);
+    if (o) {
+      const r = list[+o.dataset.ro];
+      const go = async () => { const res = await API.py.open_path(r.path); if (isErr(res)) return; try { loadSerialized(res.content, res.path); closeModal(); toast('تم فتح: ' + r.name); } catch (err) { toast('تعذر فتح الملف'); } };
+      if (dirty) { closeModal(); confirmModal('هناك تغييرات غير محفوظة. هل تريد فتح الملف على أي حال؟', go); } else go();
+    }
+  };
+}
+function updateStatus() { $('#stat').textContent = `${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة`; const fp = $('#filepath'); fp.innerHTML = currentPath ? '📄 ' + fmtPath(currentPath) : (API.py ? '📄 غير محفوظة بعد — اضغط «حفظ»' : ''); }
+$('#filepath').addEventListener('click', () => { if (API.py) { if (currentPath) API.py.show_in_folder(currentPath); else API.py.open_maps_folder(); } });
 
 /* ---------------- الإجراءات ---------------- */
 async function runAct(a, btn, at) {
@@ -1642,7 +1688,8 @@ async function runAct(a, btn, at) {
     flipX: () => setNode(x => { if (x.img) x.img.flipX = !x.img.flipX; }), flipY: () => setNode(x => { if (x.img) x.img.flipY = !x.img.flipY; }),
     rot90: () => setNode(x => { x.rot = (((x.rot || 0) + 90 + 180) % 360) - 180; }), rot0: () => setNode(x => { x.rot = 0; }),
     natural: async () => { for (const id of sel) { const x = doc.nodes[id]; if (!x.img) continue; const im = await loadImg(doc.assets[x.img.asset]); const m = Math.min(1, 600 / Math.max(im.naturalWidth, im.naturalHeight)); setNode(y => { if (y.id === x.id) { y.w = Math.round(im.naturalWidth * m); y.h = Math.round(im.naturalHeight * m); } }); } },
-    replaceImg: () => replaceImage(), saveImg: async () => { if (n && n.img) { const d = doc.assets[n.img.asset]; const ext = (d.match(/^data:image\/(\w+)/) || [, 'png'])[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg'); await API.saveImage(d, 'صورة.' + ext, ext); } },
+    replaceImg: () => replaceImage(), saveImg: async () => { if (n && n.img) { const d = doc.assets[n.img.asset]; const ext = (d.match(/^data:image\/(\w+)/) || [, 'png'])[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg'); const p = await API.saveImage(d, 'صورة.' + ext, ext); if (!isErr(p) && p) savedToast(p, 'تم حفظ الصورة ✓', true); } },
+    recent: recentDialog, mapsFolder: () => API.py ? API.py.open_maps_folder() : toast('هذه الميزة تعمل في نسخة ويندوز'),
     noIcon: () => setNode(x => { delete x.icon; }), resetStyle: () => setNode(x => { x.style = {}; delete x.fixW; delete x.fixH; }), autoSize: () => setNode(x => { delete x.fixW; delete x.fixH; }),
     tdec: () => { const cur = n && S(n).tdec === 'underline'; setStyle('tdec', cur ? undefined : 'underline'); },
     bgReset: () => setDoc(x => x.bgColor = null), openLink: () => n && n.link && (API.py ? API.py.open_url(n.link) : window.open(n.link, '_blank')),
