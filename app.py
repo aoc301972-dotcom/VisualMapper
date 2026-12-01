@@ -16,7 +16,7 @@ import traceback
 import webbrowser
 
 APP_NAME = "رسّام الخرائط"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 
 
 def resource_path(name):
@@ -107,18 +107,18 @@ def _first(result):
 
 class Api:
     def __init__(self):
-        self.window = None
-        self.start_path = None
-        self.last_dir = None
+        self._window = None
+        self._start_path = None
+        self._last_dir = None
         for a in sys.argv[1:]:
             if a.lower().endswith((".vmap", ".json")) and os.path.isfile(a):
-                self.start_path = os.path.abspath(a)
+                self._start_path = os.path.abspath(a)
                 break
 
     # ---------- مساعدات
     def _dir(self):
-        if self.last_dir and os.path.isdir(self.last_dir):
-            return self.last_dir
+        if self._last_dir and os.path.isdir(self._last_dir):
+            return self._last_dir
         return maps_dir()
 
     def _dialog(self, kind_const, **kw):
@@ -127,7 +127,7 @@ class Api:
         last = None
         for opts in attempts:
             try:
-                return self.window.create_file_dialog(kind_const, **opts)
+                return self._window.create_file_dialog(kind_const, **opts)
             except Exception as e:
                 last = e
                 log("dialog error: " + repr(e))
@@ -140,7 +140,7 @@ class Api:
             return None
         if kind and not os.path.splitext(path)[1]:
             path += "." + kind
-        self.last_dir = os.path.dirname(path)
+        self._last_dir = os.path.dirname(path)
         return path
 
     def _add_recent(self, path):
@@ -165,11 +165,11 @@ class Api:
         return {"version": APP_VERSION, "maps_dir": maps_dir()}
 
     def startup(self):
-        if self.start_path:
+        if self._start_path:
             try:
-                with open(self.start_path, "r", encoding="utf-8") as f:
-                    self._add_recent(self.start_path)
-                    return {"path": self.start_path, "content": f.read()}
+                with open(self._start_path, "r", encoding="utf-8") as f:
+                    self._add_recent(self._start_path)
+                    return {"path": self._start_path, "content": f.read()}
             except Exception:
                 pass
         return None
@@ -214,7 +214,7 @@ class Api:
         try:
             with open(path, "r", encoding="utf-8") as f:
                 content = f.read()
-            self.last_dir = os.path.dirname(path)
+            self._last_dir = os.path.dirname(path)
             self._add_recent(path)
             return {"path": path, "content": content}
         except Exception as e:
@@ -320,7 +320,7 @@ class Api:
 
     def set_title(self, title):
         try:
-            self.window.set_title(title)
+            self._window.set_title(title)
         except Exception:
             pass
 
@@ -343,7 +343,11 @@ def main():
         background_color="#FFFFFF",
         maximized=True,
     )
-    api.window = window
+    api._window = window
+    try:
+        webview.settings["ALLOW_DOWNLOADS"] = True  # احتياط: إن تعذّر الاتصال تُحفظ الملفات في مجلد التنزيلات
+    except Exception:
+        pass
     webview.start(gui="edgechromium", private_mode=False, storage_path=os.path.join(data_dir(), "webview"))
 
 

@@ -1643,7 +1643,8 @@ function toast(m) { const t = $('#toast'); t.classList.remove('act'); t.textCont
 function fmtPath(p) { return String(p || '').split(/[\\/]+/).filter(Boolean).map(x => `<bdi>${esc(x)}</bdi>`).join(' <span style="opacity:.5">‹</span> '); }
 function isErr(r) { if (r && typeof r === 'object' && r.error) { openModal(`<h2>⚠️ تعذر إكمال العملية</h2><p style="line-height:1.8">حدث خطأ أثناء الحفظ أو الفتح:</p><p class="hint" style="direction:ltr;text-align:left">${esc(r.error)}</p><p class="hint">جرّب الحفظ في مجلد آخر مثل سطح المكتب، وتأكد أن الملف غير مفتوح في برنامج آخر.</p><div class="foot"><button class="btn on" onclick="closeModal()">حسناً</button></div>`); return true; } return false; }
 function savedToast(path, title, canOpen) {
-  if (!API.py || typeof path !== 'string') { toast(title); return; }
+  if (!API.py) { toast(title + ' — تجده في مجلد التنزيلات (Downloads)'); return; }
+  if (typeof path !== 'string') { toast(title); return; }
   const t = $('#toast'); clearTimeout(toastT);
   t.innerHTML = `<b>${esc(title)}</b><span class="tpath">${fmtPath(path)}</span><button data-t="folder">📂 فتح المجلد</button>${canOpen ? '<button data-t="open">👁️ فتح الملف</button>' : ''}<button class="x" data-t="x">✕</button>`;
   t.classList.add('show', 'act');
@@ -1669,7 +1670,7 @@ async function recentDialog() {
     }
   };
 }
-function updateStatus() { $('#stat').textContent = `${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة`; const fp = $('#filepath'); fp.innerHTML = currentPath ? '📄 ' + fmtPath(currentPath) : (API.py ? '📄 غير محفوظة بعد — اضغط «حفظ»' : ''); }
+function updateStatus() { $('#stat').textContent = `${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة`; const fp = $('#filepath'); fp.innerHTML = currentPath ? '📄 ' + fmtPath(currentPath) : (API.py ? '📄 غير محفوظة بعد — اضغط «حفظ»' : (window.chrome && window.chrome.webview && started ? '⚠️ لم يكتمل الاتصال بويندوز — الملفات تُحفظ في مجلد التنزيلات' : '')); }
 $('#filepath').addEventListener('click', () => { if (API.py) { if (currentPath) API.py.show_in_folder(currentPath); else API.py.open_maps_folder(); } });
 
 /* ---------------- الإجراءات ---------------- */
@@ -1741,7 +1742,7 @@ renderLib();
 buildTree(); render(); updatePanel(); updateStatus();
 let started = false;
 if (!(window.chrome && window.chrome.webview)) { started = true; startup(); }  // داخل ويندوز ننتظر حدث pywebviewready
-else setTimeout(() => { if (!API.py && !started) { started = true; startup(); } }, 5000);
+else setTimeout(() => { if (!API.py && !started) { started = true; startup(); updateStatus(); } }, 5000);
 window.VM = { get doc() { return doc; }, refresh, exportImage, buildExportSVG, renderPNG, importOutline, loadTemplate, addImagesFromData, addSticker, sel: () => sel, setSel: s => { sel = new Set(s); render(); updatePanel(); } };
 </script>
 </body>
