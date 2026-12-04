@@ -16,7 +16,7 @@ import traceback
 import webbrowser
 
 APP_NAME = "رسّام الخرائط"
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.1.2"
 
 
 def resource_path(name):
@@ -329,6 +329,16 @@ class Api:
             webbrowser.open(url)
 
 
+
+def free_port():
+    """منفذ محلي فارغ لهذا البرنامج وحده — حتى لا يعرض برنامج آخر مفتوح واجهته داخل نافذتنا."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
 def main():
     import webview
     api = Api()
@@ -348,7 +358,7 @@ def main():
         webview.settings["ALLOW_DOWNLOADS"] = True  # احتياط: إن تعذّر الاتصال تُحفظ الملفات في مجلد التنزيلات
     except Exception:
         pass
-    webview.start(gui="edgechromium", private_mode=False, storage_path=os.path.join(data_dir(), "webview"))
+    webview.start(gui="edgechromium", private_mode=False, http_port=free_port(), storage_path=os.path.join(data_dir(), "webview"))
 
 
 if __name__ == "__main__":
