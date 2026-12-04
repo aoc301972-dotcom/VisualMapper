@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رسّام الخرائط</title>
 <style>
-:root{--acc:#5b5bd6;--acc2:#eeeefe;--bd:#e4e4ec;--tx:#1d1d2b;--mut:#70708a;--panel:#fbfbfd;--hov:#f0f0f6}
+:root{--acc:#b8862b;--acc2:#eef0e2;--bd:#e4e4ec;--tx:#1d1d2b;--mut:#70708a;--panel:#fbfbfd;--hov:#f0f0f6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--tx);overflow:hidden;font-size:13px;background:#fff}
 button,select,input,textarea{font-family:inherit;font-size:13px;color:inherit}
@@ -37,7 +37,7 @@ aside{background:var(--panel);overflow-y:auto;overflow-x:hidden}
 .libbody{padding:10px;overflow-y:auto;flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tile{border:1px solid var(--bd);background:#fff;border-radius:10px;height:66px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:2px;font-size:11px;color:var(--mut);user-select:none}
-.tile:hover{border-color:var(--acc);box-shadow:0 2px 8px rgba(91,91,214,.15)}
+.tile:hover{border-color:var(--acc);box-shadow:0 2px 8px rgba(184,134,43,.15)}
 .emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
 .emojis button{border:0;background:transparent;font-size:24px;padding:4px 0;border-radius:8px;cursor:pointer;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .emojis button:hover{background:var(--hov);transform:scale(1.15)}
@@ -101,7 +101,7 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
 #toast{position:fixed;bottom:42px;left:50%;transform:translateX(-50%) translateY(20px);background:#22223a;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:200;font-size:13px;max-width:80vw;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #toast.show.act{pointer-events:auto}
 #toast .tpath{direction:rtl;font-family:Consolas,monospace;font-size:12px;opacity:.85;word-break:break-all}
-#toast button{border:0;background:#5b5bd6;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#toast button{border:0;background:#b8862b;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
 #toast button.x{background:transparent;padding:4px 6px}
 #filepath{cursor:pointer;direction:rtl;max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #filepath:hover{color:var(--acc);text-decoration:underline}
@@ -112,43 +112,126 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
 #toast.show{opacity:1;transform:translateX(-50%)}
 #ctx{min-width:200px}
 #zoomlbl{min-width:52px;text-align:center;direction:ltr}
-#drophint{position:absolute;inset:12px;border:3px dashed var(--acc);border-radius:16px;background:rgba(91,91,214,.06);display:none;align-items:center;justify-content:center;font-size:20px;color:var(--acc);pointer-events:none;z-index:9}
+#drophint{position:absolute;inset:12px;border:3px dashed var(--acc);border-radius:16px;background:rgba(184,134,43,.06);display:none;align-items:center;justify-content:center;font-size:20px;color:var(--acc);pointer-events:none;z-index:9}
 #drophint.show{display:flex}
 #search{position:absolute;top:12px;left:12px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:6px;display:none;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.1);z-index:8;align-items:center}
 #search.show{display:flex}
 #minimap.hide{display:none}
 #minimap{position:absolute;bottom:12px;left:12px;width:168px;height:112px;background:rgba(255,255,255,.85);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.08);overflow:hidden;cursor:pointer;z-index:7}
+
+/* ================= هوية مكتبة الباحث: زيتوني وذهبي ================= */
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic"),url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic Bold"),local("IBM Plex Sans Arabic SemiBold"),url("fonts/IBMPlexSansArabic-Bold.ttf") format("truetype");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:local("Noto Naskh Arabic"),url("fonts/NotoNaskhArabic.ttf") format("truetype");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Amiri";src:local("Amiri"),url("fonts/Amiri-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:local("Amiri Bold"),url("fonts/Amiri-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Cairo";src:local("Cairo"),url("fonts/Cairo.ttf") format("truetype");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Tajawal";src:local("Tajawal"),url("fonts/Tajawal-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Tajawal";src:local("Tajawal Bold"),url("fonts/Tajawal-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Reem Kufi";src:local("Reem Kufi"),url("fonts/ReemKufi.ttf") format("truetype");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:local("Aref Ruqaa"),url("fonts/ArefRuqaa-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:local("Aref Ruqaa Bold"),url("fonts/ArefRuqaa-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Lateef";src:local("Lateef"),url("fonts/Lateef-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{--acc:#4a5d23;--acc2:#e7e9d8;--bd:#e2dccb;--tx:#23261d;--mut:#6b6450;--panel:#f6f3ea;--hov:#ece6d4;--gold:#b8862b;--gold2:#d4a84a;--olive3:#3b4a1c}
+html,body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:#f6f3ea}
+svg.ic{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header{background:var(--olive3);border-bottom:0;color:#f3f1e6}
+header .logo{color:#fff;font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:19px}
+header .logo svg.ic{width:24px;height:24px;stroke:var(--gold2);stroke-width:1.6}
+header .tb{color:#e6e9d6}
+header .tb:hover{background:rgba(246,243,234,.12);color:#fff}
+header .tb.on{background:rgba(246,243,234,.18);color:#fff}
+header .tb .k{color:#b9c0a0}
+header .tb svg.ic[data-c="chev"]{width:12px}
+header .tb.primary,header .tb.gold{background:var(--gold2);color:#23261d;font-weight:600}
+header .tb.primary:hover,header .tb.gold:hover{background:#e0b85c;color:#23261d}
+header .sep{background:rgba(246,243,234,.2)}
+header .tb .k{display:none}
+@media (max-width:1700px){header [data-act=addShape] .lb,header [data-act=addNote] .lb,header [data-act=addText] .lb,header [data-act=connect] .lb,header [data-act=relayout] .lb,header [data-act=addImage] .lb{display:none}}
+@media (max-width:1560px){header [data-act=addSibling] .lb,header [data-act=addRoot] .lb,header [data-menu] .lb,header [data-act=addChild] .lb{display:none}header .tb{padding:7px 8px}}
+@media (max-width:1200px){header [data-act=present] .lb,header [data-act=save] .lb,header .logo{font-size:0}header .logo svg.ic{width:24px}}
+.tb.primary:hover{background:#e0b85c}
+.menu{background:#fffdf8;border-color:var(--bd);box-shadow:0 12px 32px rgba(40,34,10,.18)}
+.menu button svg.ic{color:var(--acc)}
+.menu button.on{background:var(--acc2);color:var(--acc)}
+.tabs{background:#fffdf8}
+.tile{background:#fffdf8;border-color:var(--bd)}
+.tile:hover{box-shadow:0 2px 8px rgba(74,93,35,.15)}
+.tile svg.ic{width:22px;height:22px;color:var(--acc)}
+.tpl{background:#fffdf8}
+.tpl .ic{background:#f3e6c4}
+#stage{background-color:#f6f3ea}
+footer{background:#fffdf8;border-top-color:var(--bd)}
+.btn{background:#fffdf8;border-color:#d6cfba}
+.masks button{background:#fffdf8}
+.theme{background:#fff}
+select,input[type=text],input[type=number]{border-color:#d6cfba}
+#editor{border-color:var(--gold)}
+#toast{background:#23261d}
+#toast button{background:var(--acc)}
+#drophint{border-color:var(--acc);background:rgba(74,93,35,.06);color:var(--acc)}
+.libsec{margin:14px 2px 6px;font-size:12px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+.libsec::after{content:"";flex:1;height:1px;background:var(--bd)}
+.mtile{border:1px solid var(--bd);background:#fffdf8;border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:3px;font-size:10.5px;color:var(--mut)}
+.mtile:hover{border-color:var(--gold)}
+.fontsel option{font-size:15px}
+.layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.layouts button{border:1px solid var(--bd);background:#fffdf8;border-radius:9px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#444}
+.layouts button svg.ic{width:26px;height:26px;color:var(--acc)}
+.layouts button.on{border-color:var(--acc);background:var(--acc2)}
+.metals{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.metals button{border:1px solid var(--bd);background:#fffdf8;border-radius:8px;height:44px;cursor:pointer;padding:3px;font-size:10px;color:var(--mut)}
+.metals button.on{border-color:var(--acc);background:var(--acc2)}
+/* العرض التقديمي */
+#pres{display:none}
+body.presenting #app{grid-template-rows:0 1fr 0;grid-template-columns:0 1fr 0}
+body.presenting header,body.presenting footer,body.presenting #lib,body.presenting #props,body.presenting #minimap{visibility:hidden;overflow:hidden}
+body.presenting #pres{display:block}
+#presClick{position:fixed;inset:0;z-index:60;cursor:pointer}
+.pbar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:61;display:flex;gap:6px;align-items:center;background:rgba(35,38,29,.86);color:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:.25;transition:opacity .25s}
+.pbar:hover{opacity:1}
+.pbar button{border:0;background:transparent;color:#fff;border-radius:9px;padding:8px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-family:inherit}
+.pbar button:hover{background:rgba(255,255,255,.14)}
+.pbar button.on{background:var(--gold2);color:#23261d}
+.pbar #pCount{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.pbar .psep{width:1px;height:22px;background:rgba(255,255,255,.2)}
+/* تحريك الصورة داخل الإطار */
+#cropbar{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;background:#23261d;color:#fff;border-radius:12px;padding:8px 10px 8px 16px;display:none;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#cropbar.show{display:flex}
+#cropbar button{border:0;background:var(--gold2);color:#23261d;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:600;font-family:inherit}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-  <div class="logo"><span>🗺️</span>رسّام الخرائط</div>
-  <div class="menuwrap"><button class="tb" data-menu="fileMenu">📁 ملف ▾</button></div>
-  <div class="menuwrap"><button class="tb" data-menu="exportMenu">📤 تصدير ▾</button></div>
+  <div class="logo"><i data-ic="logo"></i>رسّام الخرائط</div>
+  <div class="menuwrap"><button class="tb" data-menu="fileMenu"><i data-ic="file"></i><span class="lb">ملف</span> <i data-ic="chev"></i></button></div>
+  <div class="menuwrap"><button class="tb" data-menu="exportMenu"><i data-ic="export"></i><span class="lb">تصدير</span> <i data-ic="chev"></i></button></div>
   <div class="sep"></div>
-  <button class="tb" data-act="undo" title="تراجع Ctrl+Z">↶</button>
-  <button class="tb" data-act="redo" title="إعادة Ctrl+Y">↷</button>
+  <button class="tb" data-act="undo" title="تراجع Ctrl+Z" aria-label="تراجع"><i data-ic="undo"></i></button>
+  <button class="tb" data-act="redo" title="إعادة Ctrl+Y" aria-label="إعادة"><i data-ic="redo"></i></button>
   <div class="sep"></div>
-  <button class="tb" data-act="addChild" title="إضافة فرع للعنصر المحدد (Tab)">🌿 فرع <span class="k">Tab</span></button>
-  <button class="tb" data-act="addSibling" title="إضافة فرع شقيق (Enter)">➕ شقيق <span class="k">Enter</span></button>
-  <button class="tb" data-act="addRoot" title="فكرة رئيسية جديدة">💡 فكرة رئيسية</button>
+  <button class="tb" data-act="addChild" title="إضافة فرع للعنصر المحدد (Tab)"><i data-ic="branch"></i><span class="lb">فرع</span> <span class="k">Tab</span></button>
+  <button class="tb" data-act="addSibling" title="إضافة فرع شقيق (Enter)"><i data-ic="plus"></i><span class="lb">شقيق</span> <span class="k">Enter</span></button>
+  <button class="tb" data-act="addRoot" title="فكرة رئيسية جديدة"><i data-ic="bulb"></i><span class="lb">فكرة رئيسية</span></button>
   <div class="sep"></div>
-  <button class="tb" data-act="addImage" title="إدراج صور (أو اسحبها/الصقها مباشرة)">🖼️ صورة</button>
-  <button class="tb" data-act="addShape" title="شكل">⬛ شكل</button>
-  <button class="tb" data-act="addNote" title="ملاحظة لاصقة">🗒️ ملاحظة</button>
-  <button class="tb" data-act="addText" title="نص حر">🔤 نص</button>
-  <button class="tb" data-act="connect" title="ربط عنصرين محددين بسهم">🔗 ربط</button>
+  <button class="tb" data-act="addImage" title="إدراج صور (أو اسحبها/الصقها مباشرة)"><i data-ic="image"></i><span class="lb">صورة</span></button>
+  <button class="tb" data-act="addShape" title="شكل"><i data-ic="shape"></i><span class="lb">شكل</span></button>
+  <button class="tb" data-act="addNote" title="ملاحظة لاصقة"><i data-ic="note"></i><span class="lb">ملاحظة</span></button>
+  <button class="tb" data-act="addText" title="نص حر"><i data-ic="text"></i><span class="lb">نص</span></button>
+  <button class="tb" data-act="connect" title="ربط عنصرين محددين بسهم"><i data-ic="link"></i><span class="lb">ربط</span></button>
   <div class="sep"></div>
-  <button class="tb" data-act="relayout" title="ترتيب الخريطة تلقائياً">✨ ترتيب</button>
-  <button class="tb" data-act="find" title="بحث Ctrl+F">🔍</button>
+  <div class="menuwrap"><button class="tb" data-menu="layoutMenu" title="شكل ترتيب الخريطة"><i data-ic="layout"></i><span class="lb">التخطيط</span> <i data-ic="chev"></i></button></div>
+  <button class="tb" data-act="relayout" title="ترتيب الخريطة تلقائياً"><i data-ic="sparkle"></i><span class="lb">ترتيب</span></button>
+  <button class="tb" data-act="find" title="بحث Ctrl+F" aria-label="بحث"><i data-ic="search"></i></button>
+  <button class="tb gold" data-act="present" title="عرض الخريطة فرعاً فرعاً على ملء الشاشة (F5)"><i data-ic="present"></i><span class="lb">عرض تقديمي</span></button>
   <div class="grow"></div>
-  <button class="tb" data-act="zoomOut" title="تصغير">－</button>
+  <button class="tb" data-act="zoomOut" title="تصغير" aria-label="تصغير"><i data-ic="minus"></i></button>
   <button class="tb" id="zoomlbl" data-act="zoom100" title="100%">100%</button>
-  <button class="tb" data-act="zoomIn" title="تكبير">＋</button>
-  <button class="tb" data-act="fit" title="ملاءمة الشاشة Ctrl+0">⤢</button>
-  <button class="tb on" id="mmBtn" data-act="toggleMini" title="إظهار/إخفاء الخريطة المصغرة">🧭</button>
-  <button class="tb primary" data-act="save" title="حفظ Ctrl+S">💾 حفظ</button>
+  <button class="tb" data-act="zoomIn" title="تكبير" aria-label="تكبير"><i data-ic="plus"></i></button>
+  <button class="tb" data-act="fit" title="ملاءمة الشاشة Ctrl+0" aria-label="ملاءمة الشاشة"><i data-ic="fit"></i></button>
+  <button class="tb on" id="mmBtn" data-act="toggleMini" title="إظهار/إخفاء الخريطة المصغرة" aria-label="الخريطة المصغرة"><i data-ic="compass"></i></button>
+  <button class="tb primary" data-act="save" title="حفظ Ctrl+S"><i data-ic="save"></i><span class="lb">حفظ</span></button>
 </header>
 
 <aside id="lib">
@@ -166,6 +249,14 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
     <defs id="sdefs">
       <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#141432" flood-opacity=".22"/></filter>
       <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeaa6"/><stop offset=".22" stop-color="#e5b94a"/><stop offset=".48" stop-color="#b8862b"/><stop offset=".7" stop-color="#f2d47a"/><stop offset="1" stop-color="#9c6b17"/></linearGradient>
+      <linearGradient id="mSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#d3d8dd"/><stop offset=".48" stop-color="#9ba3ab"/><stop offset=".7" stop-color="#eef1f4"/><stop offset="1" stop-color="#7d868f"/></linearGradient>
+      <linearGradient id="mGold3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".18" stop-color="#f1cf6a"/><stop offset=".5" stop-color="#c8962f"/><stop offset=".52" stop-color="#b27f22"/><stop offset=".85" stop-color="#e2b54c"/><stop offset="1" stop-color="#8a5c12"/></linearGradient>
+      <linearGradient id="mSilver3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#e4e8ec"/><stop offset=".5" stop-color="#a9b1b9"/><stop offset=".52" stop-color="#959ea7"/><stop offset=".85" stop-color="#d5dade"/><stop offset="1" stop-color="#6c757d"/></linearGradient>
+      <linearGradient id="mGoldS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5c12"/><stop offset=".5" stop-color="#f6dc85"/><stop offset="1" stop-color="#7a500e"/></linearGradient>
+      <linearGradient id="mSilverS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f6870"/><stop offset=".5" stop-color="#f4f6f8"/><stop offset="1" stop-color="#5a636b"/></linearGradient>
+      <linearGradient id="mGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="bevel" x="-10%" y="-10%" width="120%" height="125%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".95" specularExponent="24" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".8" k4="0"/></filter>
       <radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="1"/></radialGradient>
     </defs>
     <defs id="ddefs"></defs>
@@ -176,7 +267,7 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
     </g>
   </svg>
   <textarea id="editor" dir="auto" spellcheck="false"></textarea>
-  <div id="drophint">أفلت الصور هنا لإضافتها 🖼️</div>
+  <div id="drophint">أفلت الصور هنا لإضافتها </div>
   <div id="search"><input type="text" id="searchIn" placeholder="ابحث في الخريطة…" style="width:200px"><span id="searchCnt" class="hint"></span><button class="btn" data-act="findNext">التالي</button><button class="btn" data-act="findClose">✕</button></div>
   <canvas id="minimap" width="360" height="240"></canvas>
 </main>
@@ -192,28 +283,38 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
 </div>
 
 <div class="menu" id="fileMenu">
-  <button data-act="new">📄 خريطة جديدة <span class="k">Ctrl+N</span></button>
-  <button data-act="open">📂 فتح… <span class="k">Ctrl+O</span></button>
-  <button data-act="save">💾 حفظ <span class="k">Ctrl+S</span></button>
-  <button data-act="saveAs">💾 حفظ باسم… <span class="k">Ctrl+Shift+S</span></button>
+  <button data-act="new">خريطة جديدة <span class="k">Ctrl+N</span></button>
+  <button data-act="open">فتح… <span class="k">Ctrl+O</span></button>
+  <button data-act="save">حفظ <span class="k">Ctrl+S</span></button>
+  <button data-act="saveAs">حفظ باسم… <span class="k">Ctrl+Shift+S</span></button>
   <hr>
   <hr>
-  <button data-act="recent">🕘 الملفات الأخيرة…</button>
-  <button data-act="mapsFolder">📂 فتح مجلد الخرائط</button>
+  <button data-act="recent">الملفات الأخيرة…</button>
+  <button data-act="mapsFolder">فتح مجلد الخرائط</button>
   <hr>
-  <button data-act="importText">📝 إنشاء خريطة من نص / قائمة</button>
-  <button data-act="tplMenu">🧩 القوالب الجاهزة</button>
+  <button data-act="importText">إنشاء خريطة من نص / قائمة</button>
+  <button data-act="tplMenu">القوالب الجاهزة</button>
+</div>
+<div class="menu" id="layoutMenu">
+  <button data-layout="map"><i data-ic="lay_map"></i>خريطة ذهنية (على الجانبين)</button>
+  <button data-layout="right"><i data-ic="lay_right"></i>خريطة باتجاه واحد</button>
+  <button data-layout="down"><i data-ic="lay_down"></i>شجرة من الأعلى للأسفل</button>
+  <button data-layout="org"><i data-ic="lay_org"></i>هيكل تنظيمي</button>
+  <button data-layout="timeline"><i data-ic="lay_time"></i>خط زمني</button>
+  <button data-layout="fishbone"><i data-ic="lay_fish"></i>عظم السمكة (السبب والنتيجة)</button>
 </div>
 <div class="menu" id="exportMenu">
-  <button data-act="exportPNG">🖼️ صورة PNG عالية الدقة</button>
-  <button data-act="exportJPG">🖼️ صورة JPG</button>
-  <button data-act="exportPDF">📄 ملف PDF للطباعة</button>
-  <button data-act="exportSVG">✒️ رسم متجهي SVG</button>
+  <button data-act="exportPNG">صورة PNG عالية الدقة</button>
+  <button data-act="exportJPG">صورة JPG</button>
+  <button data-act="exportPDF">ملف PDF للطباعة</button>
+  <button data-act="exportSVG">رسم متجهي SVG</button>
   <hr>
-  <button data-act="exportText">📝 نص منظم (قائمة)</button>
-  <button data-act="copyImage">📋 نسخ الخريطة كصورة</button>
+  <button data-act="exportText">نص منظم (قائمة)</button>
+  <button data-act="copyImage">نسخ الخريطة كصورة</button>
 </div>
 <div class="menu" id="ctx"></div>
+<div id="pres"><div id="presClick"></div><div class="pbar"><button id="pPrev" title="السابق ()" aria-label="السابق"><i data-ic="next"></i></button><span id="pCount"></span><button id="pNext" title="التالي (أو المسافة)" aria-label="التالي"><i data-ic="prev"></i></button><span class="psep"></span><button id="pReveal" title="إظهار الفروع تدريجياً">إظهار تدريجي</button><button id="pExit" title="خروج (Esc)"><i data-ic="x"></i>خروج</button></div></div>
+<div id="cropbar"><span>اسحب الصورة لاختيار الجزء الظاهر داخل الإطار • عجلة الفأرة للتكبير</span><button id="cropDone">تم</button></div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
 <div id="toast"></div>
 <input type="file" id="fileImg" accept="image/*" multiple hidden>
@@ -226,8 +327,26 @@ input[type=color]{width:34px;height:28px;border:1px solid var(--bd);border-radiu
    خرائط ذهنية + مخططات + صور — واجهة SVG
    ==================================================================== */
 const NS = 'http://www.w3.org/2000/svg';
+const SELC = '#b8862b';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* ---------------- أيقونات خطية ---------------- */
+const ICONS = {
+  logo: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14', file: 'M6 3h8l5 5v13H6zM14 3v5h5', chev: 'M6 9l6 6 6-6', export: 'M12 4v11M7 9l5-5 5 5M5 20h14',
+  undo: 'M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3', redo: 'M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3', branch: 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',
+  plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', bulb: 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z', image: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01',
+  shape: 'M4 4h7v7H4zM17.5 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM7.5 14l4 6h-8zM14 14h6v6h-6z', note: 'M4 4h16v11l-5 5H4zM15 20v-5h5', text: 'M5 6V4h14v2M12 4v16M9 20h6',
+  link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1', layout: 'M3 4h18v16H3zM9 4v16M9 12h12',
+  sparkle: 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+  present: 'M3 4h18v12H3zM12 16v4M8 20h8M10 8l5 2-5 2z', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', compass: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z', save: 'M5 3h11l4 4v14H5zM8 3v5h7M8 21v-7h8v7',
+  lay_map: 'M10 10h4v4h-4zM10 12H6M14 12h4M6 7v10M18 7v10M3 7h3M3 17h3M18 7h3M18 17h3', lay_right: 'M3 10h4v4H3zM7 12h4M11 6v12M11 6h4M11 12h4M11 18h4M15 4h6v4h-6zM15 10h6v4h-6zM15 16h6v4h-6z',
+  lay_down: 'M10 3h4v4h-4zM12 7v4M5 11h14M5 11v3M12 11v3M19 11v3M3 14h4v4H3zM10 14h4v4h-4zM17 14h4v4h-4z', lay_org: 'M9 3h6v4H9zM12 7v3M4 10h16M4 10v3M20 10v3M12 10v3M2 13h5v4H2zM9.5 13h5v4h-5zM17 13h5v4h-5z',
+  lay_time: 'M2 12h20M5 12v-4M10 12v4M15 12v-4M20 12v4M3 5h4v3H3zM8 16h4v3H8zM13 5h4v3h-4zM18 16h4v3h-4z', lay_fish: 'M2 12h17M19 12l3-3v6zM6 12L3 6M11 12L8 6M6 12l-3 6M11 12l-3 6M16 12l-3-6M16 12l-3 6',
+  next: 'M9 6l6 6-6 6', prev: 'M15 6l-6 6 6 6', x: 'M6 6l12 12M18 6L6 18', crop: 'M6 2v16h16M2 6h16v16', frame: 'M3 3h18v18H3zM7 7h10v10H7z'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n] || ''}"/></svg>`;
+function hydrateIcons(root = document) { $$('i[data-ic]', root).forEach(i => { i.outerHTML = ic(i.dataset.ic); }); }
+hydrateIcons();
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
   if (attrs) for (const k in attrs) { const v = attrs[k]; if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v); }
@@ -265,8 +384,36 @@ const THEMES = {
   neon: { name: 'نيون', bg: '#0b0b12', dot: '#1f1f2e', text: '#f2f2ff', root: { fill: '#ff2bd6', color: '#ffffff' }, branches: ['#00f5d4', '#fee440', '#f15bb5', '#9b5de5', '#00bbf9', '#fb5607'], d1: 'outline', deep: 'underline', shapeFill: '#12121c', shapeStroke: '#00f5d4', note: '#20203a', line: '#9b5de5', glow: true },
   candy: { name: 'حلوى', bg: '#fdf4ff', dot: '#f0d9f5', text: '#3a1d47', root: { fill: '#8e44ad', color: '#ffffff' }, branches: ['#ff5d8f', '#ff9f1c', '#2ec4b6', '#7b2ff7', '#f15bb5', '#00bbf9'], d1: 'solid', deep: 'tint', shapeFill: '#ffffff', shapeStroke: '#8e44ad', note: '#fff0f6', line: '#8e44ad' },
 };
-const FONTS = ['Segoe UI', 'Tahoma', 'Arial', 'Calibri', 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Arabic Typesetting', 'Times New Roman', 'Georgia', 'Comic Sans MS', 'Courier New'];
+const AR_FONTS = ['Noto Naskh Arabic', 'IBM Plex Sans Arabic', 'Amiri', 'Cairo', 'Tajawal', 'Reem Kufi', 'Aref Ruqaa', 'Lateef'];
+const FONT_FILES = { 'Noto Naskh Arabic': ['NotoNaskhArabic.ttf'], 'IBM Plex Sans Arabic': ['IBMPlexSansArabic-Regular.ttf', 'IBMPlexSansArabic-Bold.ttf'], 'Amiri': ['Amiri-Regular.ttf', 'Amiri-Bold.ttf'], 'Cairo': ['Cairo.ttf'], 'Tajawal': ['Tajawal-Regular.ttf', 'Tajawal-Bold.ttf'], 'Reem Kufi': ['ReemKufi.ttf'], 'Aref Ruqaa': ['ArefRuqaa-Regular.ttf', 'ArefRuqaa-Bold.ttf'], 'Lateef': ['Lateef-Regular.ttf'] };
+const FONT_LABEL = { 'Noto Naskh Arabic': 'نسخ (Noto Naskh)', 'IBM Plex Sans Arabic': 'بلكس (IBM Plex)', 'Amiri': 'أميري', 'Cairo': 'القاهرة (Cairo)', 'Tajawal': 'تجوال (Tajawal)', 'Reem Kufi': 'ريم الكوفي', 'Aref Ruqaa': 'عارف رقعة', 'Lateef': 'لطيف (Lateef)' };
+const FONTS = [...AR_FONTS, 'Segoe UI', 'Tahoma', 'Arial', 'Calibri', 'Sakkal Majalla', 'Traditional Arabic', 'Simplified Arabic', 'Arabic Typesetting', 'Times New Roman', 'Georgia', 'Comic Sans MS', 'Courier New'];
 const ff = f => `"${f}", "Segoe UI", Tahoma, Arial, sans-serif`;
+/* تحميل الخطوط قبل قياس النص، ثم إعادة الرسم */
+const fontsReady = new Set();
+function usedFonts() { const f = new Set([doc.font || 'Segoe UI']); for (const id in doc.nodes) { const st = doc.nodes[id].style; if (st && st.font) f.add(st.font); } return [...f]; }
+async function ensureFonts(list) {
+  const need = (list || usedFonts()).filter(f => !fontsReady.has(f));
+  if (!need.length || !document.fonts) return;
+  await Promise.all(need.flatMap(f => [document.fonts.load(`400 20px "${f}"`, 'أبج'), document.fonts.load(`700 20px "${f}"`, 'أبج')]).map(p => p.catch(() => { })));
+  need.forEach(f => fontsReady.add(f));
+  if (doc) refresh(true);
+}
+/* تضمين ملفات الخطوط داخل الصورة المصدّرة حتى تظهر كما في البرنامج */
+const fontB64 = {};
+async function fontEmbedCSS() {
+  let css = '';
+  for (const f of usedFonts()) {
+    for (const file of FONT_FILES[f] || []) {
+      if (fontB64[file] === undefined) {
+        try { const r = await fetch('fonts/' + file); if (!r.ok) throw 0; const b = new Uint8Array(await r.arrayBuffer()); let bin = ''; for (let i = 0; i < b.length; i += 32768) bin += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); fontB64[file] = btoa(bin); }
+        catch (e) { fontB64[file] = null; }
+      }
+      if (fontB64[file]) css += `@font-face{font-family:"${f}";src:url(data:font/ttf;base64,${fontB64[file]}) format("truetype");font-weight:${/Bold/.test(file) ? 700 : (FONT_FILES[f].length === 1 ? '100 900' : 400)}}`;
+    }
+  }
+  return css;
+}
 
 /* ---------------- الأشكال ---------------- */
 const SHAPES = { rounded: 'مستطيل مدوّر', rect: 'مستطيل', pill: 'كبسولة', ellipse: 'بيضاوي', circle: 'دائرة', diamond: 'معيّن', hexagon: 'سداسي', octagon: 'مثمّن', parallelogram: 'متوازي', triangle: 'مثلث', star: 'نجمة', heart: 'قلب', cloud: 'سحابة', callout: 'فقاعة كلام', cylinder: 'أسطوانة', document: 'مستند', arrowR: 'سهم', blob: 'شكل حر' };
@@ -302,6 +449,33 @@ function shapePath(shape, w, h, r) {
     default: return rr(W, H, r ?? Math.min(14, H));
   }
 }
+const METALS = {
+  gold: { name: 'ذهبي', grad: 'mGold', rim: '#8a6417', text: '#3a2805', base: '#d4a84a', frame: 'mGoldS' },
+  silver: { name: 'فضي', grad: 'mSilver', rim: '#6c757d', text: '#22272c', base: '#c3c9cf', frame: 'mSilverS' },
+  gold3d: { name: 'ذهبي مجسّم', grad: 'mGold3', rim: '#7a500e', text: '#3a2805', base: '#d4a84a', frame: 'mGoldS', d3: true },
+  silver3d: { name: 'فضي مجسّم', grad: 'mSilver3', rim: '#5a636b', text: '#1e2327', base: '#c3c9cf', frame: 'mSilverS', d3: true },
+};
+/* حجم الصورة الأصلي — لحساب موضعها داخل الإطار */
+const IMGDIM = {};
+function assetDims(aid) {
+  if (IMGDIM[aid]) return IMGDIM[aid];
+  if (!IMGDIM['_' + aid] && doc.assets[aid]) { IMGDIM['_' + aid] = 1; loadImg(assetURL(aid)).then(i => { IMGDIM[aid] = [i.naturalWidth || 1, i.naturalHeight || 1]; if (!exporting) render(); }).catch(() => { }); }
+  return null;
+}
+function imgRect(im, w, h) {
+  const d = assetDims(im.asset); if (!d) return null;
+  const z = Math.max(1, im.zoom || 1), k = Math.max(w / d[0], h / d[1]) * z, iw = d[0] * k, ih = d[1] * k;
+  return { x: -iw / 2 - (im.ox || 0) * (iw - w) / 2, y: -ih / 2 - (im.oy || 0) * (ih - h) / 2, w: iw, h: ih };
+}
+function drawImgIn(parent, n, im, d, w, h, filterId) {
+  const cid = 'b' + n.id; const cp = el('clipPath', { id: cid }, ddefs); el('path', { d }, cp);
+  const ig = el('g', { 'clip-path': `url(#${cid})` }, parent);
+  const r = imgRect(im, w, h);
+  const src = exporting ? doc.assets[im.asset] : assetURL(im.asset);
+  const ie = r ? el('image', { href: src, x: r.x.toFixed(1), y: r.y.toFixed(1), width: r.w.toFixed(1), height: r.h.toFixed(1), preserveAspectRatio: 'none', filter: filterId ? `url(#${filterId})` : null }, ig)
+    : el('image', { href: src, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: 'xMidYMid slice', filter: filterId ? `url(#${filterId})` : null }, ig);
+  return { ig, ie };
+}
 function shapeExtra(shape, w, h) {
   if (shape === 'cylinder') { const W = w / 2, H = h / 2, e = Math.min(H * .25, W * .3); return `M${-W},${-H + e}A${W},${e} 0 0 0 ${W},${-H + e}`; }
   return null;
@@ -315,7 +489,7 @@ let undoStack = [], redoStack = [], dirty = false, currentPath = null, clip = nu
 let nodeEls = {}, zTop = 1, autosaveTimer = null;
 const svg = $('#board'), world = $('#world'), gBranches = $('#gBranches'), gEdges = $('#gEdges'), gNodes = $('#gNodes'), gOver = $('#gOver'), gToggles = $('#gToggles'), ddefs = $('#ddefs'), stage = $('#stage');
 const TH = () => THEMES[doc.theme] || THEMES.classic;
-function newDoc() { return { title: 'خريطة جديدة', theme: 'classic', bg: 'dots', bgColor: null, auto: true, nodes: {}, edges: {}, assets: {} }; }
+function newDoc() { return { title: 'خريطة جديدة', font: 'Noto Naskh Arabic', layout: 'map', theme: 'classic', bg: 'dots', bgColor: null, auto: true, nodes: {}, edges: {}, assets: {} }; }
 
 /* ---------------- قياس النص ---------------- */
 const mctx = document.createElement('canvas').getContext('2d');
@@ -368,7 +542,7 @@ function hiddenSet() {
 /* ---------------- الأنماط ---------------- */
 function S(n) {
   const th = TH(), st = n.style || {}, d = T.depth[n.id] || 0, b = T.branch[n.id] || th.branches[0];
-  const s = { font: 'Segoe UI', size: 16, bold: false, italic: false, color: th.text, fill: 'none', stroke: 'none', sw: 2, dash: 0, shape: 'rounded', shadow: false, opacity: 1, underline: false, grad: false, glow: false };
+  const s = { font: doc.font || 'Segoe UI', size: 16, bold: false, italic: false, color: th.text, fill: 'none', stroke: 'none', sw: 2, dash: 0, shape: 'rounded', shadow: false, opacity: 1, underline: false, grad: false, glow: false };
   const mode = m => {
     if (m === 'solid') Object.assign(s, { fill: b, color: contrast(b), stroke: 'none' });
     else if (m === 'tint') Object.assign(s, { fill: mix(b, th.bg, .8), color: th.text, stroke: b, sw: 1.6 });
@@ -377,14 +551,16 @@ function S(n) {
   };
   if (n.type === 'topic') {
     if (d === 0) Object.assign(s, { size: 24, bold: true, fill: th.root.fill, color: th.root.color, stroke: th.root.stroke || 'none', shape: 'pill', shadow: true, glow: !!th.glow });
-    else if (d === 1) { Object.assign(s, { size: 18, bold: true }); mode(th.d1); s.glow = !!th.glow; }
-    else { s.size = 15; mode(th.deep); }
+    else if (d === 1) { Object.assign(s, { size: 18, bold: true }); mode(LAY() === 'org' ? 'solid' : th.d1); s.glow = !!th.glow; }
+    else { s.size = 15; mode(LAY() === 'map' || LAY() === 'right' ? th.deep : 'tint'); }
   } else if (n.type === 'shape') Object.assign(s, { fill: th.shapeFill, stroke: th.shapeStroke, sw: 2, size: 16 });
   else if (n.type === 'note') Object.assign(s, { fill: th.note, color: lum(th.note) > .45 ? '#3a3a3a' : '#eeeeee', shape: 'rect', shadow: true, size: 15 });
   else if (n.type === 'text') Object.assign(s, { size: 20 });
   else if (n.type === 'image') Object.assign(s, { stroke: '#ffffff', sw: 0, shadow: true, size: 14 });
   for (const k in st) if (st[k] !== undefined && st[k] !== null && k !== 'branch') s[k] = st[k];
   if (s.underline && st.fill && st.fill !== 'none') s.underline = false;
+  if (s.metal && METALS[s.metal]) { const M = METALS[s.metal]; if (!st.fill) s.fill = M.base; if (!st.color) s.color = M.text; if (!st.stroke) s.stroke = M.rim; if (!st.sw) s.sw = 1.5; s.underline = false; if (st.shadow === undefined) s.shadow = true; s.emboss = !!M.d3; }
+  if (n.bgimg && s.underline) { s.underline = false; if (s.fill === 'none') s.fill = th.shapeFill; }
   s.branchColor = b;
   return s;
 }
@@ -413,12 +589,18 @@ function autosize(n) {
 }
 
 /* ---------------- الترتيب التلقائي ---------------- */
+const LAYOUTS = [['map', 'ذهنية', 'lay_map'], ['right', 'باتجاه واحد', 'lay_right'], ['down', 'شجرة', 'lay_down'], ['org', 'هيكل تنظيمي', 'lay_org'], ['timeline', 'خط زمني', 'lay_time'], ['fishbone', 'عظم السمكة', 'lay_fish']];
+const LAY = () => doc.layout || 'map';
+const FB_K = .55;   // ميل عظام السمكة
 function layoutAll() {
   const hid = hiddenSet();
+  const vis = id => kidsOf(id).filter(k => !hid.has(k.id));
+  const L = LAY();
+  /* --- أفقي (الخريطة الذهنية) --- */
   const memo = {};
   const subH = n => {
     if (memo[n.id] !== undefined) return memo[n.id];
-    const ks = n.collapsed ? [] : kidsOf(n.id).filter(k => !hid.has(k.id));
+    const ks = n.collapsed ? [] : vis(n.id);
     const d = T.depth[n.id] || 0, gap = d === 0 ? 26 : 12;
     let sum = ks.reduce((a, k) => a + subH(k), 0) + Math.max(0, ks.length - 1) * gap;
     return memo[n.id] = Math.max(n.h, sum);
@@ -430,16 +612,72 @@ function layoutAll() {
     for (const k of ks) {
       const sh = subH(k);
       k.x = p.x + s * (p.w / 2 + hg + k.w / 2); k.y = y + sh / 2; k.side = s;
-      if (!k.collapsed) place(k, kidsOf(k.id).filter(c => !hid.has(c.id)), s);
+      if (!k.collapsed) place(k, vis(k.id), s);
       y += sh + gap;
+    }
+  };
+  /* --- عمودي (شجرة / هيكل تنظيمي) --- */
+  const wm = {};
+  const HG = L === 'org' ? 28 : 22;
+  const subW = n => {
+    if (wm[n.id] !== undefined) return wm[n.id];
+    const ks = n.collapsed ? [] : vis(n.id);
+    const sum = ks.reduce((a, k) => a + subW(k), 0) + Math.max(0, ks.length - 1) * HG;
+    return wm[n.id] = Math.max(n.w, sum);
+  };
+  const placeV = (p, ks, sv) => {   // sv = 1 للأسفل، -1 للأعلى
+    const d = T.depth[p.id] || 0, vg = L === 'org' ? 56 : (d === 0 ? 70 : 50);
+    const total = ks.reduce((a, k) => a + subW(k), 0) + Math.max(0, ks.length - 1) * HG;
+    let x = p.x + total / 2;   // من اليمين إلى اليسار
+    for (const k of ks) {
+      const sw = subW(k);
+      k.x = x - sw / 2; k.y = p.y + sv * (p.h / 2 + vg + k.h / 2); k.side = 1;
+      if (!k.collapsed) placeV(k, vis(k.id), sv);
+      x -= sw + HG;
     }
   };
   for (const id in doc.nodes) {
     const r = doc.nodes[id];
     if (r.parent || !kidsOf(id).length || r.collapsed) continue;
-    const ks = kidsOf(id).filter(k => !hid.has(k.id));
-    place(r, ks.filter(k => k.side !== -1), 1);
-    place(r, ks.filter(k => k.side === -1), -1);
+    const ks = vis(id);
+    if (L === 'right') place(r, ks, 1);
+    else if (L === 'down' || L === 'org') placeV(r, ks, 1);
+    else if (L === 'timeline') {
+      // الجذر يميناً، والأحداث على خط أفقي نحو اليسار، فوق الخط وتحته بالتناوب
+      let x = r.x - r.w / 2 - 60;
+      const lastX = { '-1': Infinity, '1': Infinity };
+      ks.forEach((k, i) => {
+        const sv = i % 2 ? 1 : -1, sw = Math.max(subW(k), k.w);
+        let cx = x - sw / 2;
+        if (lastX[sv] !== Infinity) cx = Math.min(cx, lastX[sv] - 30 - sw / 2);
+        k.x = cx; k.y = r.y + sv * (44 + k.h / 2); k.side = 1;
+        if (!k.collapsed) placeV(k, vis(k.id), sv);
+        lastX[sv] = cx - sw / 2;
+        x = cx - Math.min(sw / 2, 90) - 40;
+      });
+    } else if (L === 'fishbone') {
+      // رأس السمكة (الجذر) يميناً، والعمود الفقري نحو اليسار، والأسباب على عظام مائلة فوقه وتحته
+      const y0 = r.y, cur = { '-1': r.x - r.w / 2 - 50, '1': r.x - r.w / 2 - 50 };
+      ks.forEach((k, i) => {
+        const sv = i % 2 ? 1 : -1, cs = k.collapsed ? [] : vis(k.id);
+        const rows = cs.map(c => subH(c) + 10), Hb = Math.max(70, 40 + rows.reduce((a, b) => a + b, 0));
+        let Sx = cur[sv] - Math.max(0, k.w / 2 - FB_K * Hb);
+        k.x = Sx - FB_K * Hb; k.y = y0 + sv * (Hb + k.h / 2); k.side = -1;
+        let acc = 20, left = k.x - k.w / 2;
+        cs.forEach((c, j) => {
+          const dy = acc + rows[j] / 2; acc += rows[j];
+          const yy = y0 + sv * (Hb - dy), bx = Sx - FB_K * Math.abs(yy - y0);
+          c.x = bx - 14 - c.w / 2; c.y = yy; c.side = -1;
+          if (!c.collapsed) place(c, vis(c.id), -1);
+          left = Math.min(left, c.x - c.w / 2);
+        });
+        cur[sv] = Math.min(left, k.x - k.w / 2) - 50;
+        const other = -sv; cur[other] = Math.min(cur[other], Sx - 70);
+      });
+    } else {
+      place(r, ks.filter(k => k.side !== -1), 1);
+      place(r, ks.filter(k => k.side === -1), -1);
+    }
   }
 }
 function refresh(noLayout) {
@@ -447,6 +685,7 @@ function refresh(noLayout) {
   for (const id in doc.nodes) autosize(doc.nodes[id]);
   if (doc.auto && !noLayout) layoutAll();
   render(); updatePanel(); updateStatus();
+  if (document.fonts && usedFonts().some(f => !fontsReady.has(f))) ensureFonts();
 }
 
 /* ---------------- الأصول (الصور) ---------------- */
@@ -500,6 +739,7 @@ function imgFilter(n) {
 function drawText(g, n, s, tb, cx, cy, align) {
   if (!tb.lines.join('').length) return;
   const rtl = isRTL(n.text);
+  if (s.emboss) { const sh = el('text', { 'text-anchor': 'middle', 'font-family': ff(s.font), 'font-size': s.size, 'font-weight': s.bold ? 700 : 400, 'font-style': s.italic ? 'italic' : null, fill: 'rgba(255,250,230,.7)', direction: rtl ? 'rtl' : 'ltr', 'pointer-events': 'none', transform: 'translate(0,1.3)' }, g); const y1 = cy - (tb.lines.length - 1) * tb.lh / 2 + s.size * .35; tb.lines.forEach((ln, i) => { const sp = el('tspan', { x: cx, y: (y1 + i * tb.lh).toFixed(1) }, sh); sp.textContent = ln; }); }
   const t = el('text', { 'text-anchor': 'middle', 'font-family': ff(s.font), 'font-size': s.size, 'font-weight': s.bold ? 700 : 400, 'font-style': s.italic ? 'italic' : null, fill: s.color, direction: rtl ? 'rtl' : 'ltr', 'pointer-events': 'none' }, g);
   if (s.tdec) t.setAttribute('text-decoration', s.tdec);
   const y0 = cy - (tb.lines.length - 1) * tb.lh / 2 + s.size * .35;
@@ -525,12 +765,15 @@ function drawNode(n, hid) {
     if (im.bg) el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: im.bg }, ig);
     const fid = imgFilter(n);
     const src = exporting ? doc.assets[im.asset] : assetURL(im.asset);
-    const ie = el('image', { href: src, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: im.fit === 'contain' ? 'xMidYMid meet' : 'xMidYMid slice', filter: fid ? `url(#${fid})` : null, 'data-asset': im.asset }, ig);
+    const R = im.fit === 'contain' ? null : imgRect(im, w, h);
+    const ie = R ? el('image', { href: src, x: R.x.toFixed(1), y: R.y.toFixed(1), width: R.w.toFixed(1), height: R.h.toFixed(1), preserveAspectRatio: 'none', filter: fid ? `url(#${fid})` : null, 'data-asset': im.asset }, ig)
+      : el('image', { href: src, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: im.fit === 'contain' ? 'xMidYMid meet' : 'xMidYMid slice', filter: fid ? `url(#${fid})` : null, 'data-asset': im.asset }, ig);
     if (im.flipX || im.flipY) ie.setAttribute('transform', `scale(${im.flipX ? -1 : 1},${im.flipY ? -1 : 1})`);
     const vig = (im.f && im.f.vig) || 0;
     if (vig > 0) el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: 'url(#vig)', opacity: vig, 'pointer-events': 'none' }, ig);
     if (im.tint) el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: im.tint, opacity: im.tintA ?? .25, style: 'mix-blend-mode:color', 'pointer-events': 'none' }, ig);
-    if (s.sw > 0 && s.stroke !== 'none') el('path', { d: shapePath(mask, w, h, im.radius ?? 16), fill: 'none', stroke: s.stroke, 'stroke-width': s.sw, 'stroke-dasharray': s.dash ? dashArr(s.dash, s.sw) : null }, g);
+    if (im.metal && METALS[im.metal]) { const M = METALS[im.metal], fw = im.fw || Math.max(8, Math.min(w, h) * .05); el('path', { d: shapePath(mask, w, h, im.radius ?? 16), fill: 'none', stroke: `url(#${M.d3 ? M.grad : M.frame})`, 'stroke-width': fw, 'stroke-linejoin': 'round', filter: M.d3 ? 'url(#bevel)' : null }, g); el('path', { d: shapePath(mask, w, h, im.radius ?? 16), fill: 'none', stroke: M.rim, 'stroke-width': 1, opacity: .7 }, g); }
+    else if (s.sw > 0 && s.stroke !== 'none') el('path', { d: shapePath(mask, w, h, im.radius ?? 16), fill: 'none', stroke: s.stroke, 'stroke-width': s.sw, 'stroke-dasharray': s.dash ? dashArr(s.dash, s.sw) : null }, g);
     if (n.text) {
       const tb = textBox(n, s);
       const cy = h / 2 + 10 + tb.lines.length * tb.lh / 2;
@@ -541,16 +784,27 @@ function drawNode(n, hid) {
   }
   // topic / shape / note / text
   const tb = textBox(n, s);
-  const hasBody = s.fill !== 'none' || s.stroke !== 'none';
+  const hasBody = s.fill !== 'none' || s.stroke !== 'none' || !!n.bgimg;
   el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: 'transparent' }, g);
   if (hasBody) {
     let fill = s.fill;
-    if (s.grad && fill !== 'none') {
+    const M = s.metal && METALS[s.metal];
+    if (M) fill = `url(#${M.grad})`;
+    else if (s.grad && fill !== 'none') {
       const gid = 'g' + n.id; const lg = el('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, ddefs);
       el('stop', { offset: '0%', 'stop-color': mix(fill, '#ffffff', .3) }, lg); el('stop', { offset: '100%', 'stop-color': mix(fill, '#000000', .18) }, lg);
       fill = `url(#${gid})`;
     }
-    el('path', { d: shapePath(s.shape, w, h), fill, stroke: s.stroke, 'stroke-width': s.stroke === 'none' ? null : s.sw, 'stroke-dasharray': s.dash ? dashArr(s.dash, s.sw) : null, 'stroke-linejoin': 'round' }, g);
+    const bodyD = shapePath(s.shape, w, h), bi = n.bgimg && doc.assets[n.bgimg.asset];
+    el('path', { d: bodyD, fill, stroke: bi ? 'none' : s.stroke, 'stroke-width': s.stroke === 'none' ? null : s.sw, 'stroke-dasharray': s.dash ? dashArr(s.dash, s.sw) : null, 'stroke-linejoin': 'round', filter: M && M.d3 ? 'url(#bevel)' : null }, g);
+    if (bi) {
+      const inset = M ? Math.max(6, Math.min(w, h) * .06) : 0;
+      const d2 = inset ? shapePath(s.shape, w - inset * 2, h - inset * 2) : bodyD;
+      const { ig } = drawImgIn(g, n, n.bgimg, d2, w - inset * 2, h - inset * 2);
+      if (n.bgimg.dim) el('path', { d: d2, fill: '#000', opacity: n.bgimg.dim, 'pointer-events': 'none' }, ig);
+      if (s.stroke !== 'none' && !M) el('path', { d: bodyD, fill: 'none', stroke: s.stroke, 'stroke-width': s.sw, 'stroke-dasharray': s.dash ? dashArr(s.dash, s.sw) : null, 'stroke-linejoin': 'round' }, g);
+    }
+    if (M && M.d3 && !bi) el('path', { d: bodyD, fill: 'url(#mGloss)', 'pointer-events': 'none' }, g);
     const ex = shapeExtra(s.shape, w, h); if (ex) el('path', { d: ex, fill: 'none', stroke: s.stroke === 'none' ? mix(s.fill, '#000', .25) : s.stroke, 'stroke-width': s.sw }, g);
     if (n.type === 'note') el('path', { d: `M${w / 2 - 22},${h / 2}L${w / 2},${h / 2 - 22}L${w / 2},${h / 2}Z`, fill: mix(s.fill, '#000', .12) }, g);
   }
@@ -571,16 +825,80 @@ function drawNode(n, hid) {
 const nodeTransform = n => `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})${n.rot ? ` rotate(${n.rot})` : ''}`;
 const dashArr = (d, w) => d === 1 ? `${w * 4} ${w * 3}` : `${w * .1} ${w * 2.5}`;
 const branchW = d => d <= 1 ? 5 : d === 2 ? 2.8 : 1.9;
+function branchMode(p, c) {
+  const L = LAY(), dp = T.depth[p.id] || 0;
+  if (L === 'down' || L === 'org') return L === 'org' ? 'org' : 'v';
+  if (L === 'timeline') return dp === 0 ? 'stem' : 'v';
+  if (L === 'fishbone') return dp === 0 ? 'bone' : dp === 1 ? 'tick' : 'h';
+  return 'h';
+}
+function rootOfNode(n) { let r = n; while (r.parent && doc.nodes[r.parent]) r = doc.nodes[r.parent]; return r; }
 function drawBranch(p, c) {
   const sp = S(p), sc = S(c), dp = T.depth[p.id] || 0;
+  const color = sc.branchColor, op = sc.opacity < 1 ? sc.opacity : null, mode = branchMode(p, c);
+  const line = (d, w) => el('path', { d, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-bid': c.id, opacity: op }, gBranches);
+  if (mode === 'org') {
+    const y1 = p.y + p.h / 2, y2 = c.y - c.h / 2, ym = y1 + (y2 - y1) / 2;
+    line(`M${p.x},${y1}V${ym}H${c.x}V${y2}`, dp === 0 ? 3 : 2.2); return;
+  }
+  if (mode === 'v') {
+    const sv = c.y >= p.y ? 1 : -1;
+    const x1 = p.x, y1 = p.y + sv * p.h / 2, x2 = c.x, y2 = c.y - sv * c.h / 2;
+    const wa = (dp === 0 ? 8 : branchW(dp)) / 2, wb = branchW(dp + 1) / 2, k = Math.max(16, Math.abs(y2 - y1) * .55);
+    const d = `M${x1 - wa},${y1}C${x1 - wa},${y1 + sv * k} ${x2 - wb},${y2 - sv * k} ${x2 - wb},${y2}L${x2 + wb},${y2}C${x2 + wb},${y2 - sv * k} ${x1 + wa},${y1 + sv * k} ${x1 + wa},${y1}Z`;
+    el('path', { d, fill: color, 'data-bid': c.id, opacity: op }, gBranches); return;
+  }
+  if (mode === 'stem') {
+    const sv = c.y >= p.y ? 1 : -1, y2 = c.y - sv * c.h / 2;
+    line(`M${c.x},${p.y}V${y2}`, 3);
+    el('circle', { cx: c.x, cy: p.y, r: 7, fill: '#fff', stroke: color, 'stroke-width': 3.5, 'data-bid': c.id, opacity: op }, gBranches); return;
+  }
+  if (mode === 'bone') {
+    const sv = c.y >= p.y ? 1 : -1, ye = c.y - sv * c.h / 2, Hb = Math.abs(ye - p.y), Sx = c.x + FB_K * Hb;
+    line(`M${Sx},${p.y}L${c.x},${ye}`, 4); return;
+  }
+  if (mode === 'tick') {
+    const r = rootOfNode(p), sv = p.y >= r.y ? 1 : -1, ye = p.y - sv * p.h / 2, Hb = Math.abs(ye - r.y), Sx = p.x + FB_K * Hb;
+    const bx = Sx - FB_K * Math.abs(c.y - r.y);
+    line(`M${bx},${c.y}H${c.x + c.w / 2}`, 2);
+    el('circle', { cx: bx, cy: c.y, r: 3.2, fill: color, 'data-bid': c.id, opacity: op }, gBranches); return;
+  }
   const s = c.x >= p.x ? 1 : -1;
-  const color = sc.branchColor;
   const x1 = p.x + s * (dp === 0 ? p.w * .38 : p.w / 2), y1 = p.y + (sp.underline ? p.h / 2 : 0);
   const x2 = c.x - s * c.w / 2, y2 = c.y + (sc.underline ? c.h / 2 : 0);
   const wa = (dp === 0 ? 9 : branchW(dp)) / 2, wb = branchW(dp + 1) / 2;
   const k = Math.max(20, Math.abs(x2 - x1) * .55);
   const d = `M${x1},${y1 - wa}C${x1 + s * k},${y1 - wa} ${x2 - s * k},${y2 - wb} ${x2},${y2 - wb}L${x2},${y2 + wb}C${x2 - s * k},${y2 + wb} ${x1 + s * k},${y1 + wa} ${x1},${y1 + wa}Z`;
-  el('path', { d, fill: color, 'data-bid': c.id, opacity: sc.opacity < 1 ? sc.opacity : null }, gBranches);
+  el('path', { d, fill: color, 'data-bid': c.id, opacity: op }, gBranches);
+}
+/* العمود الفقري (عظم السمكة) والخط الزمني يُرسمان مرة لكل جذر */
+function drawSpines(hid) {
+  const L = LAY(); if (L !== 'timeline' && L !== 'fishbone') return;
+  const th = TH();
+  for (const id in doc.nodes) {
+    const r = doc.nodes[id]; if (r.parent || hid.has(id) || r.collapsed) continue;
+    const ks = kidsOf(id).filter(k => !hid.has(k.id)); if (!ks.length) continue;
+    const color = S(r).fill !== 'none' ? S(r).fill : th.line;
+    let xmin = Infinity;
+    for (const k of ks) { if (L === 'timeline') xmin = Math.min(xmin, k.x - 30); else { const sv = k.y >= r.y ? 1 : -1, Hb = Math.abs(k.y - sv * k.h / 2 - r.y); xmin = Math.min(xmin, k.x + FB_K * Hb - 30, k.x - k.w / 2); } }
+    const x1 = r.x - r.w / 2, x2 = xmin - 20;
+    el('path', { d: `M${x1},${r.y}H${x2}`, stroke: color, 'stroke-width': L === 'fishbone' ? 7 : 6, 'stroke-linecap': 'round', fill: 'none' }, gBranches);
+    if (L === 'fishbone') el('path', { d: `M${x2 + 6},${r.y}L${x2 - 22},${r.y - 20}L${x2 - 14},${r.y}L${x2 - 22},${r.y + 20}Z`, fill: color }, gBranches);
+    else el('path', { d: `M${x2 - 4},${r.y - 11}L${x2 - 22},${r.y}L${x2 - 4},${r.y + 11}Z`, fill: color }, gBranches);
+  }
+}
+function togglePos(n) {
+  const L = LAY(), d = T.depth[n.id] || 0, us = S(n).underline;
+  if (L === 'down' || L === 'org') return { x: n.x, y: n.y + n.h / 2 + 11 };
+  if (L === 'timeline' && d > 0) { const r = rootOfNode(n), sv = n.y >= r.y ? 1 : -1; return { x: n.x, y: n.y + sv * (n.h / 2 + 11) }; }
+  if ((L === 'timeline' || L === 'fishbone') && d === 0) return { x: n.x - n.w / 2 - 11, y: n.y + n.h / 2 + 4 };
+  if (L === 'fishbone' && d === 1) { const r = rootOfNode(n), sv = n.y >= r.y ? 1 : -1; return { x: n.x, y: n.y + sv * (n.h / 2 + 11) }; }
+  const s = L === 'fishbone' ? -1 : (d === 0 ? 1 : (T.side[n.id] || 1));
+  return { x: n.x + s * (n.w / 2 + 11), y: n.y + (us ? n.h / 2 : 0) };
+}
+function setLayout(k) {
+  act(() => { doc.layout = k; doc.auto = true; });
+  fit(); toast('تم تغيير التخطيط ✓');
 }
 function anchor(n, toward, horizontal, sgn) {
   if (horizontal) return { x: n.x + sgn * n.w / 2, y: n.y };
@@ -632,7 +950,7 @@ function drawEdge(e, hid) {
   if (e.arrowStart) { const L = arrowHead(g, G.p1, G.dirS, color, w); q1 = { x: G.p1.x - G.dirS.x * L, y: G.p1.y - G.dirS.y * L }; }
   const d = G.path(q1, q2);
   if (!exporting) el('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 16 }, g);
-  if (selEdge === e.id && !exporting) el('path', { d, fill: 'none', stroke: '#5b5bd6', 'stroke-width': w + 6, opacity: .25, 'stroke-linecap': 'round' }, g);
+  if (selEdge === e.id && !exporting) el('path', { d, fill: 'none', stroke: SELC, 'stroke-width': w + 6, opacity: .25, 'stroke-linecap': 'round' }, g);
   el('path', { d, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-dasharray': e.dash ? dashArr(e.dash, w) : null, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
   g.insertBefore(g.lastChild, g.firstChild); // ضع الخط تحت رأس السهم
   if (e.label) {
@@ -646,6 +964,7 @@ function render() {
   ddefs.innerHTML = ''; gBranches.innerHTML = ''; gEdges.innerHTML = ''; gNodes.innerHTML = ''; gToggles.innerHTML = ''; nodeEls = {};
   const hid = hiddenSet();
   const nodes = Object.values(doc.nodes).filter(n => !hid.has(n.id)).sort((a, b) => (a.z || 0) - (b.z || 0));
+  drawSpines(hid);
   for (const n of nodes) if (n.parent && doc.nodes[n.parent]) drawBranch(doc.nodes[n.parent], n);
   for (const id in doc.edges) drawEdge(doc.edges[id], hid);
   for (const n of nodes) drawNode(n, hid);
@@ -653,8 +972,7 @@ function render() {
     for (const n of nodes) {
       const ks = kidsOf(n.id); if (!ks.length || (!n.parent && !n.collapsed && T.depth[n.id] === 0 && !sel.has(n.id))) { if (!(ks.length && !n.parent && n.collapsed)) continue; }
       if (!ks.length) continue;
-      const s = T.depth[n.id] === 0 ? 1 : (T.side[n.id] || 1), us = S(n).underline;
-      const tx = n.x + s * (n.w / 2 + 11), ty = n.y + (us ? n.h / 2 : 0);
+      const tp = togglePos(n), tx = tp.x, ty = tp.y;
       const tg = el('g', { 'data-h': 'tog', 'data-tid': n.id }, gToggles);
       el('circle', { cx: tx, cy: ty, r: 9, fill: '#fff', stroke: S(n).branchColor === TH().root.fill ? '#888' : T.branch[ks[0].id] || '#888', 'stroke-width': 1.5 }, tg);
       const t = el('text', { x: tx, y: ty + 4, 'text-anchor': 'middle', 'font-size': n.collapsed ? 10 : 13, 'font-weight': 700, fill: '#555', 'font-family': 'Segoe UI', 'pointer-events': 'none' }, tg);
@@ -669,39 +987,51 @@ function drawOverlay() {
   gOver.innerHTML = '';
   if (exporting) return;
   const k = view.k, hs = 9 / k;
-  if (drag && drag.target) { const t = doc.nodes[drag.target]; if (t) { const g = el('g', { transform: nodeTransform(t) }, gOver); el('rect', { x: -t.w / 2 - 8, y: -t.h / 2 - 8, width: t.w + 16, height: t.h + 16, rx: 12, fill: 'rgba(91,91,214,.08)', stroke: '#5b5bd6', 'stroke-width': 2.5 / k, 'stroke-dasharray': `${6 / k} ${4 / k}` }, g); } }
+  if (drag && drag.target) { const t = doc.nodes[drag.target]; if (t) { const g = el('g', { transform: nodeTransform(t) }, gOver); el('rect', { x: -t.w / 2 - 8, y: -t.h / 2 - 8, width: t.w + 16, height: t.h + 16, rx: 12, fill: 'rgba(184,134,43,.08)', stroke: SELC, 'stroke-width': 2.5 / k, 'stroke-dasharray': `${6 / k} ${4 / k}` }, g); } }
+  if (crop && doc.nodes[crop]) {
+    const n = doc.nodes[crop], im = cropTarget(n), r = cropBox(n);
+    if (im && r) {
+      const g = el('g', { transform: nodeTransform(n), 'pointer-events': 'none' }, gOver);
+      const ig = el('g', { transform: `scale(${n.img && n.img.flipX ? -1 : 1},${n.img && n.img.flipY ? -1 : 1})` }, g);
+      el('image', { href: assetURL(im.asset), x: r.x, y: r.y, width: r.w, height: r.h, preserveAspectRatio: 'none', opacity: .32 }, ig);
+      el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: 'none', stroke: SELC, 'stroke-width': 1.5 / k, 'stroke-dasharray': `${5 / k} ${4 / k}` }, ig);
+      el('path', { d: shapePath(n.type === 'image' ? (im.mask || 'rounded') : S(n).shape, n.w, n.h, im.radius ?? 16), fill: 'none', stroke: SELC, 'stroke-width': 2.5 / k }, g);
+    }
+    return;
+  }
   for (const id of sel) {
     const n = doc.nodes[id]; if (!n || !nodeEls[id]) continue;
     const g = el('g', { transform: nodeTransform(n) }, gOver);
-    el('rect', { x: -n.w / 2 - 5, y: -n.h / 2 - 5, width: n.w + 10, height: n.h + 10, rx: 8, fill: 'none', stroke: '#5b5bd6', 'stroke-width': 1.8 / k, 'stroke-dasharray': sel.size > 1 ? `${5 / k} ${3 / k}` : null, 'pointer-events': 'none' }, g);
+    el('rect', { x: -n.w / 2 - 5, y: -n.h / 2 - 5, width: n.w + 10, height: n.h + 10, rx: 8, fill: 'none', stroke: SELC, 'stroke-width': 1.8 / k, 'stroke-dasharray': sel.size > 1 ? `${5 / k} ${3 / k}` : null, 'pointer-events': 'none' }, g);
     if (sel.size === 1 && !editing) {
       for (const [hname, sx, sy] of [['nw', -1, -1], ['ne', 1, -1], ['sw', -1, 1], ['se', 1, 1]]) {
-        el('rect', { 'data-h': hname, x: sx * (n.w / 2 + 5) - hs / 2, y: sy * (n.h / 2 + 5) - hs / 2, width: hs, height: hs, rx: 2 / k, fill: '#fff', stroke: '#5b5bd6', 'stroke-width': 1.6 / k, style: `cursor:${sx * sy > 0 ? 'nwse' : 'nesw'}-resize` }, g);
+        el('rect', { 'data-h': hname, x: sx * (n.w / 2 + 5) - hs / 2, y: sy * (n.h / 2 + 5) - hs / 2, width: hs, height: hs, rx: 2 / k, fill: '#fff', stroke: SELC, 'stroke-width': 1.6 / k, style: `cursor:${sx * sy > 0 ? 'nwse' : 'nesw'}-resize` }, g);
       }
       if (n.type !== 'topic' || !n.parent) {
-        el('line', { x1: 0, y1: -n.h / 2 - 5, x2: 0, y2: -n.h / 2 - 26 / k, stroke: '#5b5bd6', 'stroke-width': 1.4 / k }, g);
-        el('circle', { 'data-h': 'rot', cx: 0, cy: -n.h / 2 - 30 / k, r: 6 / k, fill: '#fff', stroke: '#5b5bd6', 'stroke-width': 1.6 / k, style: 'cursor:grab' }, g);
+        el('line', { x1: 0, y1: -n.h / 2 - 5, x2: 0, y2: -n.h / 2 - 26 / k, stroke: SELC, 'stroke-width': 1.4 / k }, g);
+        el('circle', { 'data-h': 'rot', cx: 0, cy: -n.h / 2 - 30 / k, r: 6 / k, fill: '#fff', stroke: SELC, 'stroke-width': 1.6 / k, style: 'cursor:grab' }, g);
       }
       const cg = el('g', { 'data-h': 'conn', style: 'cursor:crosshair' }, g);
       const cx = -(n.w / 2 + 26 / k);
-      el('circle', { cx, cy: 0, r: 10 / k, fill: '#5b5bd6' }, cg);
+      el('circle', { cx, cy: 0, r: 10 / k, fill: SELC }, cg);
       el('path', { d: `M${cx - 4.5 / k},0H${cx + 4.5 / k}M${cx},${-4.5 / k}V${4.5 / k}`, stroke: '#fff', 'stroke-width': 2 / k, 'stroke-linecap': 'round' }, cg);
     }
   }
   if (drag && drag.mode === 'box') {
     const a = drag.start, b = drag.cur;
-    el('rect', { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y), fill: 'rgba(91,91,214,.08)', stroke: '#5b5bd6', 'stroke-width': 1 / k, 'stroke-dasharray': `${4 / k} ${3 / k}` }, gOver);
+    el('rect', { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y), fill: 'rgba(184,134,43,.08)', stroke: SELC, 'stroke-width': 1 / k, 'stroke-dasharray': `${4 / k} ${3 / k}` }, gOver);
   }
   if (drag && drag.mode === 'connect' && drag.cur) {
     const a = doc.nodes[drag.from];
-    el('path', { d: `M${a.x},${a.y}L${drag.cur.x},${drag.cur.y}`, stroke: '#5b5bd6', 'stroke-width': 2.5 / k, 'stroke-dasharray': `${6 / k} ${4 / k}`, fill: 'none' }, gOver);
-    el('circle', { cx: drag.cur.x, cy: drag.cur.y, r: 5 / k, fill: '#5b5bd6' }, gOver);
+    el('path', { d: `M${a.x},${a.y}L${drag.cur.x},${drag.cur.y}`, stroke: SELC, 'stroke-width': 2.5 / k, 'stroke-dasharray': `${6 / k} ${4 / k}`, fill: 'none' }, gOver);
+    el('circle', { cx: drag.cur.x, cy: drag.cur.y, r: 5 / k, fill: SELC }, gOver);
   }
 }
 function fastMove(list) {
   for (const n of list) { const g = nodeEls[n.id]; if (g) g.setAttribute('transform', nodeTransform(n)); }
   gBranches.innerHTML = ''; gEdges.innerHTML = ''; gToggles.innerHTML = '';
   const hid = hiddenSet();
+  drawSpines(hid);
   for (const id in doc.nodes) { const n = doc.nodes[id]; if (n.parent && !hid.has(id) && doc.nodes[n.parent]) drawBranch(doc.nodes[n.parent], n); }
   for (const id in doc.edges) drawEdge(doc.edges[id], hid);
   drawOverlay();
@@ -771,7 +1101,7 @@ function drawMinimap() {
     x.fillStyle = n.type === 'image' ? '#9aa3c7' : (s.fill !== 'none' ? s.fill : s.branchColor || '#999');
     x.fillRect(ox + (n.x - n.w / 2) * k, oy + (n.y - n.h / 2) * k, Math.max(2, n.w * k), Math.max(2, n.h * k));
   }
-  x.strokeStyle = '#5b5bd6'; x.lineWidth = 2; x.strokeRect(ox + vx * k, oy + vy * k, vw * k, vh * k);
+  x.strokeStyle = SELC; x.lineWidth = 2; x.strokeRect(ox + vx * k, oy + vy * k, vw * k, vh * k);
 }
 $('#minimap').addEventListener('pointerdown', e => {
   if (!mmInfo) return;
@@ -900,7 +1230,7 @@ function copySel(cut) {
   if (!sel.size) return;
   const all = collectSubtree(sel);
   clip = { nodes: [...all].map(id => JSON.parse(JSON.stringify(doc.nodes[id]))), edges: Object.values(doc.edges).filter(e => all.has(e.from) && all.has(e.to)).map(e => ({ ...e })), assets: {} };
-  for (const n of clip.nodes) if (n.img) clip.assets[n.img.asset] = doc.assets[n.img.asset];
+  for (const n of clip.nodes) { if (n.img) clip.assets[n.img.asset] = doc.assets[n.img.asset]; if (n.bgimg) clip.assets[n.bgimg.asset] = doc.assets[n.bgimg.asset]; }
   try { navigator.clipboard && navigator.clipboard.writeText('').catch(() => {}); } catch (e) { }
   clip.time = Date.now();
   if (cut) deleteSel(); else toast('تم النسخ');
@@ -934,7 +1264,7 @@ function toggleCollapse(id) { const n = doc.nodes[id]; if (!n) return; act(() =>
 function relayout() {
   const b = snap(); const was = doc.auto; doc.auto = true; buildTree();
   for (const id in doc.nodes) { const n = doc.nodes[id]; if (n.parent && (T.depth[n.parent] || 0) === 0) n.side = n.x >= doc.nodes[n.parent].x ? 1 : -1; }
-  refresh(); doc.auto = was; commit(b); toast('تم ترتيب الخريطة ✨');
+  refresh(); doc.auto = was; commit(b); toast('تم ترتيب الخريطة ');
 }
 
 /* ---------------- تحرير النص ---------------- */
@@ -976,6 +1306,18 @@ editor.addEventListener('keydown', e => {
 editor.addEventListener('input', positionEditor);
 editor.addEventListener('blur', () => setTimeout(() => { if (editing && document.activeElement !== editor) commitEdit(); }, 60));
 
+/* ---------------- تحريك الصورة داخل الإطار ---------------- */
+let crop = null, cropSnap = null;
+const cropTarget = n => n ? (n.type === 'image' ? n.img : n.bgimg) : null;
+function startCrop(n) {
+  const im = cropTarget(n); if (!im) return toast('لا توجد صورة داخل هذا العنصر');
+  if (n.type === 'image' && im.fit === 'contain') im.fit = 'cover';
+  crop = n.id; cropSnap = snap(); sel = new Set([n.id]); $('#cropbar').classList.add('show'); render(); updatePanel();
+}
+function endCrop() { if (!crop) return; crop = null; $('#cropbar').classList.remove('show'); commit(cropSnap); cropSnap = null; render(); updatePanel(); }
+$('#cropDone').onclick = endCrop;
+function cropBox(n) { const im = cropTarget(n); const r = im && imgRect(im, n.w, n.h); return r; }
+
 /* ---------------- الفأرة ---------------- */
 function nodeAtPoint(e, exclude) {
   for (const elx of document.elementsFromPoint(e.clientX, e.clientY)) {
@@ -991,6 +1333,11 @@ svg.addEventListener('pointerdown', e => {
   const p = wpt(e);
   if (e.button === 1 || (e.button === 0 && spaceDown)) { e.preventDefault(); drag = { mode: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; svg.style.cursor = 'grabbing'; return; }
   if (e.button === 2) return;
+  if (crop) {
+    const ce = e.target.closest('[data-id]'), cn = doc.nodes[crop];
+    if (ce && cn && ce.dataset.id === crop) { const im = cropTarget(cn); drag = { mode: 'crop', n: cn, im, start: p, ox: im.ox || 0, oy: im.oy || 0 }; return; }
+    endCrop();
+  }
   const hEl = e.target.closest('[data-h]');
   if (hEl) {
     const hd = hEl.dataset.h;
@@ -1056,6 +1403,15 @@ window.addEventListener('pointermove', e => {
     }
     case 'rot': { const n = drag.n; let a = Math.atan2(p.y - n.y, p.x - n.x) * 180 / Math.PI + 90; if (!e.shiftKey) { const s = Math.round(a / 15) * 15; if (Math.abs(s - a) < 4) a = s; } n.rot = Math.round(((a % 360) + 360) % 360); if (n.rot > 180) n.rot -= 360; render(); break; }
     case 'connect': drag.cur = p; drag.target = nodeAtPoint(e, new Set([drag.from])); drawOverlay(); break;
+    case 'crop': {
+      const n = drag.n, r = cropBox(n); if (!r) break;
+      const rot = (n.rot || 0) * Math.PI / 180, dx0 = p.x - drag.start.x, dy0 = p.y - drag.start.y;
+      const dx = dx0 * Math.cos(-rot) - dy0 * Math.sin(-rot), dy = dx0 * Math.sin(-rot) + dy0 * Math.cos(-rot);
+      const fx = n.img && n.img.flipX ? -1 : 1, fy = n.img && n.img.flipY ? -1 : 1;
+      drag.im.ox = r.w - n.w > .5 ? clamp(drag.ox - fx * dx * 2 / (r.w - n.w), -1, 1) : 0;
+      drag.im.oy = r.h - n.h > .5 ? clamp(drag.oy - fy * dy * 2 / (r.h - n.h), -1, 1) : 0;
+      render(); break;
+    }
   }
 });
 window.addEventListener('pointerup', e => {
@@ -1069,8 +1425,9 @@ window.addEventListener('pointerup', e => {
         n.parent = t.id; n.side = (T.depth[t.id] || 0) === 0 ? (n.x >= t.x ? 1 : -1) : (T.side[t.id] || 1); n.ord = 99999; t.collapsed = false;
       } else if (n && n.parent && doc.auto && sel.size === 1) {
         buildTree(); const p = doc.nodes[n.parent];
-        if ((T.depth[p.id] || 0) === 0) n.side = n.x >= p.x ? 1 : -1;
-        const sibs = kidsOf(p.id).filter(s => (s.side === -1 ? -1 : 1) === (n.side === -1 ? -1 : 1)).sort((a, b) => a.y - b.y);
+        const Ly = LAY(), horiz = Ly === 'map' || Ly === 'right' || (Ly === 'fishbone' && (T.depth[p.id] || 0) >= 1);
+        if (Ly === 'map' && (T.depth[p.id] || 0) === 0) n.side = n.x >= p.x ? 1 : -1;
+        const sibs = (Ly === 'map' ? kidsOf(p.id).filter(s => (s.side === -1 ? -1 : 1) === (n.side === -1 ? -1 : 1)) : kidsOf(p.id).slice()).sort(horiz ? (a, b) => a.y - b.y : (a, b) => b.x - a.x);
         sibs.forEach((s, i) => s.ord = i);
       }
       commit(d.snap); refresh();
@@ -1088,6 +1445,7 @@ window.addEventListener('pointerup', e => {
   } else if (d.mode === 'box') { render(); updatePanel(); }
 });
 svg.addEventListener('dblclick', e => {
+  if (crop) return;
   const ne = e.target.closest('[data-id]');
   if (ne) { const n = doc.nodes[ne.dataset.id]; sel = new Set([n.id]); if (n.type === 'sticker') return; startEdit(n); return; }
   const ee = e.target.closest('[data-eid]');
@@ -1096,6 +1454,7 @@ svg.addEventListener('dblclick', e => {
 });
 svg.addEventListener('wheel', e => {
   e.preventDefault();
+  if (crop) { const n = doc.nodes[crop], im = cropTarget(n); if (im) { im.zoom = clamp((im.zoom || 1) * Math.exp(-e.deltaY * .0016), 1, 6); render(); return; } }
   if (e.shiftKey) { view.x -= e.deltaY; applyView(); scheduleMinimap(); return; }
   const r = svg.getBoundingClientRect();
   zoomAt(view.k * Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top);
@@ -1106,9 +1465,9 @@ svg.addEventListener('contextmenu', e => {
   if (ne && !sel.has(ne.dataset.id)) { sel = new Set([ne.dataset.id]); selEdge = null; render(); updatePanel(); }
   if (ee) { selEdge = ee.dataset.eid; sel.clear(); render(); updatePanel(); }
   const p = wpt(e);
-  const items = ne ? [['🌿 إضافة فرع', 'addChild', 'Tab'], ['➕ إضافة شقيق', 'addSibling', 'Enter'], ['✏️ تحرير النص', 'edit', 'F2'], null, ['📋 نسخ', 'copy', 'Ctrl+C'], ['✂️ قص', 'cut', 'Ctrl+X'], ['📑 تكرار', 'dup', 'Ctrl+D'], null, ['⬆️ إلى الأمام', 'front'], ['⬇️ إلى الخلف', 'back'], ['📁 طي / توسيع الفروع', 'collapse'], null, ['🗑️ حذف', 'del', 'Delete']]
-    : ee ? [['🏷️ تعديل عنوان الرابط', 'edgeLabel'], ['🔄 عكس الاتجاه', 'edgeFlip'], ['🗑️ حذف الرابط', 'del', 'Delete']]
-      : [['💡 فكرة رئيسية هنا', 'rootHere'], ['⬛ شكل هنا', 'shapeHere'], ['🗒️ ملاحظة هنا', 'noteHere'], ['🖼️ إدراج صورة', 'addImage'], null, ['📋 لصق', 'pasteHere', 'Ctrl+V'], ['🔲 تحديد الكل', 'selAll', 'Ctrl+A'], ['⤢ ملاءمة الشاشة', 'fit', 'Ctrl+0']];
+  const items = ne ? [['إضافة فرع', 'addChild', 'Tab'], ['إضافة شقيق', 'addSibling', 'Enter'], ['تحرير النص', 'edit', 'F2'], null, ['نسخ', 'copy', 'Ctrl+C'], ['قص', 'cut', 'Ctrl+X'], ['تكرار', 'dup', 'Ctrl+D'], null, ['إلى الأمام', 'front'], ['إلى الخلف', 'back'], ['طي / توسيع الفروع', 'collapse'], null, ['حذف', 'del', 'Delete']]
+    : ee ? [['تعديل عنوان الرابط', 'edgeLabel'], ['عكس الاتجاه', 'edgeFlip'], ['حذف الرابط', 'del', 'Delete']]
+      : [['فكرة رئيسية هنا', 'rootHere'], ['شكل هنا', 'shapeHere'], ['ملاحظة هنا', 'noteHere'], ['إدراج صورة', 'addImage'], null, ['لصق', 'pasteHere', 'Ctrl+V'], ['تحديد الكل', 'selAll', 'Ctrl+A'], ['ملاءمة الشاشة', 'fit', 'Ctrl+0']];
   const m = $('#ctx'); m.innerHTML = items.map(it => it ? `<button data-act="${it[1]}">${it[0]}${it[2] ? `<span class="k">${it[2]}</span>` : ''}</button>` : '<hr>').join('');
   m.dataset.x = p.x; m.dataset.y = p.y;
   showMenu(m, e.clientX, e.clientY);
@@ -1146,6 +1505,8 @@ function commitEditSilently() { if (editing) commitEdit(); }
 /* ---------------- لوحة المفاتيح ---------------- */
 window.addEventListener('keydown', e => {
   if (editing) return;
+  if (crop && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); endCrop(); return; }
+  if (presenting) { presKey(e); return; }
   if ($('#modal').classList.contains('show')) { if (e.key === 'Escape') closeModal(); return; }
   if (e.target.matches('input,textarea,select')) { if (e.key === 'Escape') e.target.blur(); return; }
   const ctrl = e.ctrlKey || e.metaKey, key = e.key.toLowerCase();
@@ -1160,6 +1521,7 @@ window.addEventListener('keydown', e => {
     case 'Tab': e.preventDefault(); addChild(); return;
     case 'Enter': e.preventDefault(); if (n) { if (e.shiftKey) startEdit(n); else addSibling(); } return;
     case 'F2': e.preventDefault(); if (n) startEdit(n); return;
+    case 'F5': e.preventDefault(); startPresent(); return;
     case 'Delete': case 'Backspace': e.preventDefault(); deleteSel(); return;
     case 'Escape': sel.clear(); selEdge = null; render(); updatePanel(); return;
     case ' ': return;
@@ -1213,32 +1575,36 @@ function setDoc(fn, live) {
 const swatchRow = (key, withNone) => `<div class="sw">${withNone ? `<button class="none" data-sw="${key}" data-v="none" title="بدون"></button>` : ''}${SWATCHES.map(c => `<button style="background:${c}" data-sw="${key}" data-v="${c}" title="${c}"></button>`).join('')}</div>`;
 const rng = (key, label, min, max, step, val, fmt) => `<div class="row"><label>${label}</label><input type="range" data-r="${key}" min="${min}" max="${max}" step="${step}" value="${val}"><span class="val">${fmt ? fmt(val) : val}</span></div>`;
 const colorIn = (key, val) => `<input type="color" data-c="${key}" value="${/^#[0-9a-f]{6}$/i.test(val) ? val : '#ffffff'}">`;
-const maskBtns = cur => `<div class="masks">${Object.keys(SHAPES).filter(k => k !== 'arrowR' && k !== 'callout' && k !== 'document' && k !== 'cylinder').map(k => `<button data-mask="${k}" class="${cur === k ? 'on' : ''}" title="${SHAPES[k]}"><svg viewBox="-20 -16 40 32" width="100%" height="100%"><path d="${shapePath(k, 34, 26)}" fill="#8b8bd8"/></svg></button>`).join('')}</div>`;
+const metalBtns = (cur, key) => `<div class="metals"><button data-${key}="" class="${!cur ? 'on' : ''}">بدون</button>${Object.entries(METALS).map(([k, M]) => `<button data-${key}="${k}" class="${cur === k ? 'on' : ''}" title="${M.name}"><svg viewBox="-20 -12 40 24" width="100%" height="100%"><path d="${shapePath('rounded', 36, 20)}" fill="url(#${M.grad})" stroke="${M.rim}" stroke-width="1" ${M.d3 ? 'filter="url(#bevel)"' : ''}/></svg></button>`).join('')}</div>`;
+const maskBtns = cur => `<div class="masks">${Object.keys(SHAPES).filter(k => k !== 'arrowR' && k !== 'callout' && k !== 'document' && k !== 'cylinder').map(k => `<button data-mask="${k}" class="${cur === k ? 'on' : ''}" title="${SHAPES[k]}"><svg viewBox="-20 -16 40 32" width="100%" height="100%"><path d="${shapePath(k, 34, 26)}" fill="#9aa86f"/></svg></button>`).join('')}</div>`;
 const FILTER_PRESETS = { 'أصلي': {}, 'أبيض وأسود': { g: 1, c: 1.12 }, 'قديم': { sep: .85, c: .92, vig: .45 }, 'دافئ': { warm: .9, s: 1.1 }, 'بارد': { warm: -.9, s: 1.05 }, 'حيوي': { s: 1.6, c: 1.15 }, 'باهت': { s: .55, b: 1.08, c: .82 }, 'درامي': { c: 1.45, s: .75, vig: .6 }, 'حالم': { blur: 1.2, b: 1.1, s: 1.25 }, 'ليلي': { b: .7, warm: -.6, c: 1.2 }, 'سلبي': { inv: 1 }, 'ملوّن': { hue: 90, s: 1.4 } };
 function updatePanel() {
   const P = $('#props');
   if (editing) return;
   if (selEdge && doc.edges[selEdge]) {
     const e = doc.edges[selEdge];
-    P.innerHTML = `<div class="title">🔗 الرابط</div><div class="hint">انقر مرتين على الرابط لكتابة عنوان عليه</div>
+    P.innerHTML = `<div class="title">الرابط</div><div class="hint">انقر مرتين على الرابط لكتابة عنوان عليه</div>
     <h3>العنوان</h3><input type="text" data-elabel style="width:100%" value="${esc(e.label || '')}" placeholder="مثال: يؤدي إلى">
-    <h3>النمط</h3><div class="btns">${[['curve', '〰️ منحني'], ['straight', '➖ مستقيم'], ['elbow', '⌐ زاوي']].map(([k, l]) => `<button class="btn ${(e.style || 'curve') === k ? 'on' : ''}" data-estyle="${k}">${l}</button>`).join('')}</div>
+    <h3>النمط</h3><div class="btns">${[['curve', 'منحني'], ['straight', 'مستقيم'], ['elbow', 'زاوي']].map(([k, l]) => `<button class="btn ${(e.style || 'curve') === k ? 'on' : ''}" data-estyle="${k}">${l}</button>`).join('')}</div>
     <h3>اللون</h3>${swatchRow('ecolor')}<div class="row">${colorIn('ecolor', e.color || TH().line)}<span class="hint">لون مخصص</span></div>
-    ${(e.style || 'curve') !== 'straight' ? `<h3>الاتجاه</h3><div class="btns">${[['', 'تلقائي'], ['v', '↕ عمودي'], ['h', '↔ أفقي']].map(([k, l]) => `<button class="btn ${(e.orient || '') === k ? 'on' : ''}" data-eorient="${k}">${l}</button>`).join('')}</div>` : ''}
+    ${(e.style || 'curve') !== 'straight' ? `<h3>الاتجاه</h3><div class="btns">${[['', 'تلقائي'], ['v', 'عمودي'], ['h', 'أفقي']].map(([k, l]) => `<button class="btn ${(e.orient || '') === k ? 'on' : ''}" data-eorient="${k}">${l}</button>`).join('')}</div>` : ''}
     ${rng('ew', 'السماكة', 1, 10, .5, e.w || 2.2)}
     <h3>الخط</h3><div class="btns">${[[0, 'متصل'], [1, 'متقطع'], [2, 'منقط']].map(([k, l]) => `<button class="btn ${(e.dash || 0) === k ? 'on' : ''}" data-edash="${k}">${l}</button>`).join('')}</div>
     <h3>رؤوس الأسهم</h3><label class="check"><input type="checkbox" data-earrow="arrowStart" ${e.arrowStart ? 'checked' : ''}> في البداية</label><label class="check"><input type="checkbox" data-earrow="arrowEnd" ${e.arrowEnd !== false ? 'checked' : ''}> في النهاية</label>
-    <h3>إجراءات</h3><div class="btns"><button class="btn" data-act="edgeFlip">🔄 عكس الاتجاه</button><button class="btn danger" data-act="del">🗑️ حذف</button></div>`;
+    <h3>إجراءات</h3><div class="btns"><button class="btn" data-act="edgeFlip">عكس الاتجاه</button><button class="btn danger" data-act="del">حذف</button></div>`;
     return;
   }
   if (!sel.size) {
     const th = doc.theme;
-    P.innerHTML = `<div class="title">🗺️ إعدادات الخريطة</div>
+    P.innerHTML = `<div class="title">إعدادات الخريطة</div>
     <h3>العنوان</h3><input type="text" data-dtitle style="width:100%" value="${esc(doc.title)}">
     <h3>الثيم</h3><div class="themes">${Object.entries(THEMES).map(([k, t]) => `<div class="theme ${th === k ? 'on' : ''}" data-theme="${k}" style="background:${t.bg};color:${t.text}"><b>${t.name}</b><div class="dots"><i style="background:${t.root.fill}"></i>${t.branches.slice(0, 5).map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`).join('')}</div>
     <h3>خلفية اللوحة</h3><div class="btns">${[['dots', 'نقاط'], ['grid', 'شبكة'], ['lines', 'سطور'], ['none', 'سادة']].map(([k, l]) => `<button class="btn ${doc.bg === k ? 'on' : ''}" data-bg="${k}">${l}</button>`).join('')}</div>
     <div class="row" style="margin-top:8px">${colorIn('bgc', doc.bgColor || TH().bg)}<span class="hint">لون خلفية مخصص</span>${doc.bgColor ? '<button class="btn" data-act="bgReset">افتراضي</button>' : ''}</div>
-    <h3>التخطيط</h3><label class="check"><input type="checkbox" data-auto ${doc.auto ? 'checked' : ''}> ترتيب الفروع تلقائياً</label>
+    <h3>خط الخريطة</h3><select data-dfont class="fontsel" style="width:100%">${FONTS.map(f => `<option value="${f}" ${(doc.font || 'Segoe UI') === f ? 'selected' : ''} style="font-family:'${f}'">${FONT_LABEL[f] || f}</option>`).join('')}</select>
+    <div class="hint">يُطبَّق على كل العناصر التي لم يُختر لها خط خاص.</div>
+    <h3>التخطيط</h3><div class="layouts">${LAYOUTS.map(([k, l, i]) => `<button data-layout="${k}" class="${(doc.layout || 'map') === k ? 'on' : ''}">${ic(i)}${l}</button>`).join('')}</div>
+    <label class="check"><input type="checkbox" data-auto ${doc.auto ? 'checked' : ''}> ترتيب الفروع تلقائياً</label>
     <h3>اختصارات مفيدة</h3><div class="kbd">
     <span>Tab</span><span>إضافة فرع</span><span>Enter</span><span>إضافة شقيق</span><span>F2 / نقر مزدوج</span><span>تحرير النص</span><span>Ctrl+V</span><span>لصق صورة أو نص</span><span>Space + سحب</span><span>تحريك اللوحة</span><span>عجلة الفأرة</span><span>تكبير / تصغير</span><span>Shift + نقر</span><span>تحديد متعدد</span><span>Alt + سحب</span><span>محاذاة للشبكة</span><span>Ctrl+D</span><span>تكرار</span><span>Ctrl+Z / Y</span><span>تراجع / إعادة</span><span>الأسهم</span><span>التنقل بين الأفكار</span></div>
     <h3>الإحصائيات</h3><div class="hint">${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة</div>`;
@@ -1248,12 +1614,15 @@ function updatePanel() {
   if (!nodes.length) { sel.clear(); return updatePanel(); }
   const n = nodes[0], s = S(n), multi = nodes.length > 1;
   const isImg = nodes.every(x => x.type === 'image'), hasText = nodes.some(x => x.type !== 'sticker' && x.type !== 'image');
-  const typeName = { topic: (T.depth[n.id] || 0) === 0 ? '💡 فكرة رئيسية' : '🌿 فرع', shape: '⬛ شكل', note: '🗒️ ملاحظة', text: '🔤 نص', image: '🖼️ صورة', sticker: '😀 ملصق' }[n.type];
-  let h = `<div class="title">${multi ? `🔲 ${nodes.length} عناصر محددة` : typeName}</div>`;
+  const typeName = { topic: (T.depth[n.id] || 0) === 0 ? 'فكرة رئيسية' : 'فرع', shape: 'شكل', note: 'ملاحظة', text: 'نص', image: 'صورة', sticker: 'ملصق' }[n.type];
+  let h = `<div class="title">${multi ? `${nodes.length} عناصر محددة` : typeName}</div>`;
   if (isImg) {
     const im = n.img || {}, f = im.f || {};
     h += `<h3>شكل القص (القناع)</h3>${maskBtns(im.mask || 'rounded')}
     ${rng('iradius', 'تدوير الزوايا', 0, 120, 1, im.radius ?? 16)}
+    <h3>موضع الصورة داخل الإطار</h3><div class="btns"><button class="btn ${crop === n.id ? 'on' : ''}" data-act="cropMode">${ic('crop')} تحريك الصورة</button><button class="btn" data-act="cropReset">توسيط</button></div>
+    ${rng('izoom', 'التكبير', 1, 5, .05, im.zoom ?? 1, v => Math.round(v * 100) + '%')}
+    <h3>إطار معدني</h3>${metalBtns(im.metal, 'imetal')}
     <h3>الملاءمة</h3><div class="btns"><button class="btn ${im.fit !== 'contain' ? 'on' : ''}" data-fit="cover">ملء الإطار</button><button class="btn ${im.fit === 'contain' ? 'on' : ''}" data-fit="contain">الصورة كاملة</button><button class="btn" data-act="natural">الأبعاد الأصلية</button></div>
     <h3>فلاتر جاهزة</h3><div class="chips">${Object.keys(FILTER_PRESETS).map(k => `<button class="btn" data-preset="${k}">${k}</button>`).join('')}</div>
     <h3>تعديل الألوان</h3>
@@ -1268,19 +1637,21 @@ function updatePanel() {
     ${rng('f:blur', 'ضبابية', 0, 12, .2, f.blur ?? 0)}
     ${rng('f:vig', 'تعتيم الحواف', 0, 1, .02, f.vig ?? 0, v => Math.round(v * 100) + '%')}
     <h3>تلوين الصورة</h3>${swatchRow('itint', true)}${rng('itintA', 'قوة التلوين', 0, 1, .02, im.tintA ?? .25, v => Math.round(v * 100) + '%')}
-    <h3>قلب وتدوير</h3><div class="btns"><button class="btn ${im.flipX ? 'on' : ''}" data-act="flipX">↔️ أفقي</button><button class="btn ${im.flipY ? 'on' : ''}" data-act="flipY">↕️ عمودي</button><button class="btn" data-act="rot90">⟳ 90°</button><button class="btn" data-act="rot0">إلغاء التدوير</button></div>
+    <h3>قلب وتدوير</h3><div class="btns"><button class="btn ${im.flipX ? 'on' : ''}" data-act="flipX">أفقي</button><button class="btn ${im.flipY ? 'on' : ''}" data-act="flipY">عمودي</button><button class="btn" data-act="rot90">90°</button><button class="btn" data-act="rot0">إلغاء التدوير</button></div>
     <h3>الإطار والظل</h3>${swatchRow('stroke')}<div class="row">${colorIn('stroke', s.stroke)}${rng('sw', 'السماكة', 0, 24, 1, s.sw)}</div>
     <label class="check"><input type="checkbox" data-st="shadow" ${s.shadow ? 'checked' : ''}> ظل</label>
     ${rng('opacity', 'الشفافية', .1, 1, .02, s.opacity, v => Math.round(v * 100) + '%')}
-    <h3>صورة</h3><div class="btns"><button class="btn" data-act="replaceImg">🔁 استبدال</button><button class="btn" data-act="saveImg">💾 حفظ الصورة</button><button class="btn" data-act="edit">✏️ تعليق</button></div>`;
+    <h3>صورة</h3><div class="btns"><button class="btn" data-act="replaceImg">استبدال</button><button class="btn" data-act="saveImg">حفظ الصورة</button><button class="btn" data-act="edit">تعليق</button></div>`;
   } else if (n.type === 'sticker' && !multi) {
     h += `<div class="hint">اسحب الزوايا لتكبير الملصق، أو اختر ملصقاً آخر من المكتبة.</div>${rng('opacity', 'الشفافية', .1, 1, .02, s.opacity, v => Math.round(v * 100) + '%')}<label class="check"><input type="checkbox" data-st="shadow" ${s.shadow ? 'checked' : ''}> ظل</label><div class="btns"><button class="btn" data-act="rot0">إلغاء التدوير</button></div>`;
   }
   if (hasText) {
     if (['topic', 'shape', 'note'].includes(n.type)) h += `<h3>الشكل</h3><select data-shape>${Object.entries(SHAPES).map(([k, l]) => `<option value="${k}" ${s.shape === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-    h += `<h3>النص</h3><div class="row"><select data-font>${FONTS.map(f => `<option ${s.font === f ? 'selected' : ''} style="font-family:'${f}'">${f}</option>`).join('')}</select><input type="number" data-size min="8" max="120" value="${s.size}"></div>
+    h += `<h3>النص</h3><div class="row"><select data-font class="fontsel">${FONTS.map(f => `<option ${s.font === f ? 'selected' : ''} style="font-family:'${f}'" value="${f}">${FONT_LABEL[f] || f}</option>`).join('')}</select><input type="number" data-size min="8" max="120" value="${s.size}"></div>
     <div class="btns"><button class="btn ${s.bold ? 'on' : ''}" data-tog="bold"><b>B</b> عريض</button><button class="btn ${s.italic ? 'on' : ''}" data-tog="italic"><i>I</i> مائل</button><button class="btn ${s.tdec === 'underline' ? 'on' : ''}" data-act="tdec"><u>U</u> تسطير</button></div>
     <div class="row">${colorIn('color', s.color)}<span class="hint">لون النص</span></div>${swatchRow('color')}
+    <h3>لمسة معدنية</h3>${metalBtns(s.metal, 'metal')}
+    ${['topic', 'shape', 'note'].includes(n.type) && !multi ? `<h3>صورة داخل الشكل</h3>${n.bgimg ? `<div class="btns"><button class="btn ${crop === n.id ? 'on' : ''}" data-act="cropMode">${ic('crop')} تحريك الصورة</button><button class="btn" data-act="bgImg">استبدال</button><button class="btn danger" data-act="bgImgDel">إزالة</button></div>${rng('bzoom', 'التكبير', 1, 5, .05, n.bgimg.zoom ?? 1, v => Math.round(v * 100) + '%')}${rng('bdim', 'تعتيم الصورة', 0, .8, .02, n.bgimg.dim ?? 0, v => Math.round(v * 100) + '%')}` : `<button class="btn" data-act="bgImg" style="width:100%">${ic('image')} إدراج صورة داخل الشكل</button><div class="hint" style="margin-top:4px">يصبح الشكل إطاراً للصورة، ويمكنك تحريكها لاختيار الجزء الظاهر.</div>`}` : ''}
     <h3>التعبئة</h3>${swatchRow('fill', true)}<div class="row">${colorIn('fill', s.fill)}<label class="check" style="margin:0"><input type="checkbox" data-st="grad" ${s.grad ? 'checked' : ''}> تدرّج لوني</label></div>
     <h3>الحدود</h3>${swatchRow('stroke', true)}<div class="row">${colorIn('stroke', s.stroke)}</div>${rng('sw', 'السماكة', 0, 12, .5, s.sw)}
     <div class="btns">${[[0, 'متصل'], [1, 'متقطع'], [2, 'منقط']].map(([k, l]) => `<button class="btn ${(s.dash || 0) === k ? 'on' : ''}" data-dash="${k}">${l}</button>`).join('')}</div>`;
@@ -1288,13 +1659,13 @@ function updatePanel() {
     h += `<h3>تأثيرات</h3><label class="check"><input type="checkbox" data-st="shadow" ${s.shadow ? 'checked' : ''}> ظل</label>
     ${rng('opacity', 'الشفافية', .1, 1, .02, s.opacity, v => Math.round(v * 100) + '%')}`;
     if (n.icon) h += `<h3>الأيقونة</h3><div class="btns"><span style="font-size:24px;font-family:${EMOJI_FONT}">${n.icon}</span><button class="btn" data-act="noIcon">إزالة الأيقونة</button></div>`;
-    else h += `<div class="hint" style="margin-top:8px">💡 لإضافة أيقونة: حدّد العنصر ثم اختر ملصقاً من تبويب «ملصقات».</div>`;
-    h += `<div class="btns" style="margin-top:8px"><button class="btn" data-act="resetStyle">↺ النمط الافتراضي</button>${n.fixW ? '<button class="btn" data-act="autoSize">📏 حجم تلقائي</button>' : ''}</div>`;
+    else h += `<div class="hint" style="margin-top:8px">لإضافة أيقونة: حدّد العنصر ثم اختر ملصقاً من تبويب «ملصقات».</div>`;
+    h += `<div class="btns" style="margin-top:8px"><button class="btn" data-act="resetStyle">النمط الافتراضي</button>${n.fixW ? '<button class="btn" data-act="autoSize">حجم تلقائي</button>' : ''}</div>`;
   }
-  if (!multi && (n.parent || kidsOf(n.id).length)) h += `<h3>الخريطة</h3><div class="btns"><button class="btn" data-act="addChild">🌿 فرع</button>${n.parent ? '<button class="btn" data-act="detach">✂️ فصل عن الأصل</button>' : ''}${kidsOf(n.id).length ? `<button class="btn" data-act="collapse">${n.collapsed ? '📂 توسيع' : '📁 طي'} الفروع</button>` : ''}</div>`;
-  h += `<h3>الرابط التشعبي</h3><input type="text" data-link style="width:100%;direction:ltr" placeholder="https://…" value="${esc(n.link || '')}">${n.link ? '<div class="btns" style="margin-top:6px"><button class="btn" data-act="openLink">🔗 فتح الرابط</button></div>' : ''}`;
-  h += `<h3>ترتيب</h3><div class="btns"><button class="btn" data-act="front">⬆️ للأمام</button><button class="btn" data-act="back">⬇️ للخلف</button><button class="btn" data-act="dup">📑 تكرار</button>${multi ? '<button class="btn" data-act="connect">🔗 ربط</button>' : ''}<button class="btn danger" data-act="del">🗑️ حذف</button></div>`;
-  if (multi) h += `<h3>محاذاة</h3><div class="btns"><button class="btn" data-align="r">⇥ يمين</button><button class="btn" data-align="cx">↔ وسط</button><button class="btn" data-align="l">⇤ يسار</button><button class="btn" data-align="t">⤒ أعلى</button><button class="btn" data-align="cy">↕ منتصف</button><button class="btn" data-align="b">⤓ أسفل</button><button class="btn" data-align="dh">توزيع أفقي</button><button class="btn" data-align="dv">توزيع عمودي</button></div>`;
+  if (!multi && (n.parent || kidsOf(n.id).length)) h += `<h3>الخريطة</h3><div class="btns"><button class="btn" data-act="addChild">فرع</button>${n.parent ? '<button class="btn" data-act="detach">فصل عن الأصل</button>' : ''}${kidsOf(n.id).length ? `<button class="btn" data-act="collapse">${n.collapsed ? 'توسيع' : 'طي'} الفروع</button>` : ''}</div>`;
+  h += `<h3>الرابط التشعبي</h3><input type="text" data-link style="width:100%;direction:ltr" placeholder="https://…" value="${esc(n.link || '')}">${n.link ? '<div class="btns" style="margin-top:6px"><button class="btn" data-act="openLink">فتح الرابط</button></div>' : ''}`;
+  h += `<h3>ترتيب</h3><div class="btns"><button class="btn" data-act="front">للأمام</button><button class="btn" data-act="back">للخلف</button><button class="btn" data-act="dup">تكرار</button>${multi ? '<button class="btn" data-act="connect">ربط</button>' : ''}<button class="btn danger" data-act="del">حذف</button></div>`;
+  if (multi) h += `<h3>محاذاة</h3><div class="btns"><button class="btn" data-align="r">يمين</button><button class="btn" data-align="cx">وسط</button><button class="btn" data-align="l">يسار</button><button class="btn" data-align="t">أعلى</button><button class="btn" data-align="cy">منتصف</button><button class="btn" data-align="b">أسفل</button><button class="btn" data-align="dh">توزيع أفقي</button><button class="btn" data-align="dv">توزيع عمودي</button></div>`;
   P.innerHTML = h;
 }
 const P = $('#props');
@@ -1307,6 +1678,9 @@ P.addEventListener('input', e => {
     else if (d.r === 'ew') setEdge(x => x.w = v, true);
     else if (d.r === 'iradius') setNode(n => { if (n.img) n.img.radius = v; }, true);
     else if (d.r === 'itintA') setNode(n => { if (n.img) n.img.tintA = v; }, true);
+    else if (d.r === 'izoom') setNode(n => { if (n.img) n.img.zoom = v; }, true);
+    else if (d.r === 'bzoom') setNode(n => { if (n.bgimg) n.bgimg.zoom = v; }, true);
+    else if (d.r === 'bdim') setNode(n => { if (n.bgimg) n.bgimg.dim = v; }, true);
     else setStyle(d.r, v, true);
   } else if (d.c) {
     const v = t.value;
@@ -1322,7 +1696,8 @@ P.addEventListener('change', e => {
   if (d.dtitle !== undefined) { setDirty(true); return; }
   if (d.st) setStyle(d.st, t.checked);
   else if (d.shape !== undefined) setStyle('shape', t.value);
-  else if (d.font !== undefined) setStyle('font', t.value);
+  else if (d.font !== undefined) { setStyle('font', t.value); ensureFonts([t.value]); }
+  else if (d.dfont !== undefined) { setDoc(x => x.font = t.value); ensureFonts([t.value]); }
   else if (d.size !== undefined) setStyle('size', clamp(parseFloat(t.value) || 16, 6, 200));
   else if (d.earrow) setEdge(x => x[d.earrow] = t.checked);
   else if (d.auto !== undefined) setDoc(x => x.auto = t.checked);
@@ -1344,6 +1719,9 @@ P.addEventListener('click', e => {
   else if (d.edash !== undefined) setEdge(x => x.dash = +d.edash);
   else if (d.estyle) setEdge(x => x.style = d.estyle);
   else if (d.eorient !== undefined) setEdge(x => x.orient = d.eorient || undefined);
+  else if (d.metal !== undefined) setStyle('metal', d.metal || undefined);
+  else if (d.imetal !== undefined) setNode(n => { if (n.img) n.img.metal = d.imetal || undefined; });
+  else if (d.layout) setLayout(d.layout);
   else if (d.mask) setNode(n => { if (n.img) n.img.mask = d.mask; if (n.img && ['circle', 'star', 'heart'].includes(d.mask)) { const m = Math.max(n.w, n.h); n.w = n.h = m; } });
   else if (d.fit) setNode(n => { if (n.img) n.img.fit = d.fit; });
   else if (d.preset) setNode(n => { if (n.img) n.img.f = Object.assign({}, FILTER_PRESETS[d.preset]); });
@@ -1377,34 +1755,43 @@ const EMOJIS = {
   'رموز وعلامات': '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 ✅ ☑️ ✔️ ❌ ❎ ⭕ 🛑 ⛔ 🚫 ⚠️ 🚸 ♻️ ⚜️ 🔰 💠 🔷 🔶 🔹 🔸 🔺 🔻 🟥 🟧 🟨 🟩 🟦 🟪 ⬛ ⬜ 🟫 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ 🔄 🔃 🔁 🔀 ▶️ ⏸️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ 🔼 🔽 #️⃣ *️⃣ 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🆕 🆗 🆒 🆓 🆙 🆘 ℹ️ Ⓜ️ 🅰️ 🅱️ 💲 ™️ ©️ ®️ ☪️ ☮️ ☯️ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🔱',
 };
 let libTab = 'shapes';
+const FRAMES = [['circle', 'دائرة'], ['rounded', 'مدوّر'], ['heart', 'قلب'], ['star', 'نجمة'], ['hexagon', 'سداسي'], ['octagon', 'مثمّن'], ['diamond', 'معيّن'], ['cloud', 'سحابة'], ['blob', 'حر']];
+const METAL_SHAPES = ['rounded', 'pill', 'circle', 'hexagon', 'star', 'diamond', 'octagon', 'heart', 'parallelogram'];
 function renderLib() {
   const B = $('#libbody');
   $$('#lib .tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === libTab));
   if (libTab === 'shapes') {
-    B.innerHTML = `<div class="hint" style="margin-bottom:8px">انقر لإضافة شكل، أو اسحبه إلى اللوحة.</div><div class="grid">${Object.entries(SHAPES).map(([k, l]) => `<div class="tile" draggable="true" data-addshape="${k}"><svg viewBox="-26 -18 52 36" width="46" height="32"><path d="${shapePath(k, 44, 30)}" fill="#eeeefe" stroke="#5b5bd6" stroke-width="2"/>${shapeExtra(k, 44, 30) ? `<path d="${shapeExtra(k, 44, 30)}" fill="none" stroke="#5b5bd6" stroke-width="2"/>` : ''}</svg>${l}</div>`).join('')}</div>
-    <div class="cat">عناصر أخرى</div><div class="grid">
-    <div class="tile" data-act="addRoot"><span style="font-size:22px">💡</span>فكرة رئيسية</div>
-    <div class="tile" data-act="addNote"><span style="font-size:22px">🗒️</span>ملاحظة</div>
-    <div class="tile" data-act="addText"><span style="font-size:22px">🔤</span>نص حر</div>
-    <div class="tile" data-act="addImage"><span style="font-size:22px">🖼️</span>صورة</div>
-    <div class="tile" data-act="importText"><span style="font-size:22px">📝</span>من نص</div>
-    <div class="tile" data-act="connect"><span style="font-size:22px">🔗</span>ربط</div></div>`;
+    B.innerHTML = `<div class="hint" style="margin-bottom:8px">انقر لإضافة شكل، أو اسحبه إلى اللوحة.</div><div class="grid">${Object.entries(SHAPES).map(([k, l]) => `<div class="tile" draggable="true" data-addshape="${k}"><svg viewBox="-26 -18 52 36" width="46" height="32"><path d="${shapePath(k, 44, 30)}" fill="#eef0e2" stroke="#b8862b" stroke-width="2"/>${shapeExtra(k, 44, 30) ? `<path d="${shapeExtra(k, 44, 30)}" fill="none" stroke="#b8862b" stroke-width="2"/>` : ''}</svg>${l}</div>`).join('')}</div>
+    <div class="libsec">إطارات للصور</div><div class="hint" style="margin-bottom:6px">اختر إطاراً ثم صورة، وحرّكها لاختيار الجزء الظاهر.</div><div class="grid">${FRAMES.map(([k, l]) => `<div class="tile" data-frame="${k}"><svg viewBox="-26 -18 52 36" width="46" height="32"><path d="${shapePath(k, k === 'rounded' || k === 'rect' ? 44 : 32, 30)}" fill="#e9e2cf" stroke="#4a5d23" stroke-width="2"/><path d="M-10,8l7-8 5,5 4-4 6,7z" fill="#9aa86f" transform="scale(.8)"/></svg>${l}</div>`).join('')}</div>
+    <div class="libsec">إطارات ذهبية وفضية للصور</div><div class="grid">${[['circle', 'gold3d'], ['rounded', 'gold3d'], ['hexagon', 'gold'], ['circle', 'silver3d'], ['rounded', 'silver3d'], ['heart', 'silver']].map(([k, m]) => `<div class="mtile" data-frame="${k}" data-fmetal="${m}"><svg viewBox="-26 -18 52 36" width="48" height="34"><path d="${shapePath(k, k === 'rounded' ? 44 : 32, 30)}" fill="#e9e2cf" stroke="url(#${METALS[m].d3 ? METALS[m].grad : METALS[m].frame})" stroke-width="5" ${METALS[m].d3 ? 'filter="url(#bevel)"' : ''}/></svg>${METALS[m].name}</div>`).join('')}</div>
+    ${Object.entries(METALS).map(([mk, M]) => `<div class="libsec">أشكال — ${M.name}</div><div class="grid">${METAL_SHAPES.map(k => `<div class="mtile" data-mshape="${k}" data-metal="${mk}" title="${SHAPES[k]} ${M.name}"><svg viewBox="-27 -19 54 38" width="50" height="34"><path d="${shapePath(k, 46, 32)}" fill="url(#${M.grad})" stroke="${M.rim}" stroke-width="1.2" ${M.d3 ? 'filter="url(#bevel)"' : ''}/>${M.d3 ? `<path d="${shapePath(k, 46, 32)}" fill="url(#mGloss)"/>` : ''}</svg>${SHAPES[k]}</div>`).join('')}</div>`).join('')}
+    <div class="libsec">عناصر أخرى</div><div class="grid">
+    <div class="tile" data-act="addRoot">${ic('bulb')}فكرة رئيسية</div>
+    <div class="tile" data-act="addNote">${ic('note')}ملاحظة</div>
+    <div class="tile" data-act="addText">${ic('text')}نص حر</div>
+    <div class="tile" data-act="addImage">${ic('image')}صورة</div>
+    <div class="tile" data-act="importText">${ic('file')}من نص</div>
+    <div class="tile" data-act="connect">${ic('link')}ربط</div></div>`;
   } else if (libTab === 'stickers') {
     B.innerHTML = `<input type="text" id="emojiFilter" placeholder="🔍 فلترة حسب القسم…" style="width:100%;margin-bottom:6px"><div class="hint">انقر لإضافة ملصق. إذا كان هناك عنصر محدد سيصبح الملصق أيقونة له. يمكنك أيضاً سحبه للوحة.</div>` +
       Object.entries(EMOJIS).map(([c, list]) => `<div class="cat" data-cat="${c}">${c}</div><div class="emojis" data-catl="${c}">${list.split(' ').filter(Boolean).map(em => `<button draggable="true" data-emoji="${em}">${em}</button>`).join('')}</div>`).join('');
     $('#emojiFilter').addEventListener('input', ev => { const q = ev.target.value.trim(); $$('[data-cat]').forEach(x => { const show = !q || x.dataset.cat.includes(q); x.style.display = show ? '' : 'none'; x.nextElementSibling.style.display = show ? '' : 'none'; }); });
   } else if (libTab === 'templates') {
-    B.innerHTML = Object.entries(TEMPLATES).map(([k, t]) => `<div class="tpl" data-tpl="${k}"><div class="ic">${t.icon}</div><div><b>${t.name}</b><small>${t.desc}</small></div></div>`).join('');
+    const cats = {};
+    for (const [k, t] of Object.entries(TEMPLATES)) (cats[t.cat || 'عام'] = cats[t.cat || 'عام'] || []).push([k, t]);
+    B.innerHTML = Object.entries(cats).map(([c, list]) => `<div class="libsec">${c}</div>` + list.map(([k, t]) => `<div class="tpl" data-tpl="${k}"><div class="ic" style="font-family:${EMOJI_FONT}">${t.icon}</div><div><b>${t.name}</b><small>${t.desc}</small></div></div>`).join('')).join('');
   } else {
     const ids = Object.keys(doc.assets);
-    B.innerHTML = `<button class="btn wide" data-act="addImage" style="width:100%;margin-bottom:8px">🖼️ إدراج صور من الجهاز</button><div class="hint" style="margin-bottom:8px">يمكنك أيضاً سحب الصور من المجلدات إلى اللوحة، أو لصقها بـ Ctrl+V.</div>` +
+    B.innerHTML = `<button class="btn wide" data-act="addImage" style="width:100%;margin-bottom:8px">إدراج صور من الجهاز</button><div class="hint" style="margin-bottom:8px">يمكنك أيضاً سحب الصور من المجلدات إلى اللوحة، أو لصقها بـ Ctrl+V.</div>` +
       (ids.length ? `<div class="cat">صور هذه الخريطة — انقر لإعادة استخدامها</div><div class="assets">${ids.map(a => `<img src="${assetURL(a)}" data-asset="${a}" draggable="true">`).join('')}</div>` : '<div class="hint">لا توجد صور في هذه الخريطة بعد.</div>');
   }
 }
 $('#lib').addEventListener('click', e => {
-  const t = e.target.closest('[data-tab],[data-addshape],[data-emoji],[data-tpl],[data-asset],[data-act]'); if (!t) return;
+  const t = e.target.closest('[data-tab],[data-addshape],[data-emoji],[data-tpl],[data-asset],[data-act],[data-frame],[data-mshape]'); if (!t) return;
   const d = t.dataset;
   if (d.tab) { libTab = d.tab; renderLib(); }
+  else if (d.frame) addFramedImage(d.frame, null, d.fmetal);
+  else if (d.mshape) { const n = addShape(d.mshape); act(() => { n.style.metal = d.metal; if (['circle', 'star', 'heart', 'diamond', 'octagon', 'hexagon'].includes(d.mshape)) { n.fixW = true; n.w = n.h = n.fixH = 150; } }); }
   else if (d.addshape) { const n = addShape(d.addshape); }
   else if (d.emoji) addSticker(d.emoji);
   else if (d.tpl) loadTemplate(d.tpl);
@@ -1430,16 +1817,32 @@ function treeFrom(spec, x, y) {
   return root;
 }
 const TEMPLATES = {
-  mind: { icon: '🧠', name: 'خريطة ذهنية', desc: 'فكرة مركزية مع فروع', build() { treeFrom(['الفكرة الرئيسية', [['الفرع الأول', ['فكرة', 'فكرة']], ['الفرع الثاني', ['فكرة']], ['الفرع الثالث', ['فكرة', 'فكرة']], ['الفرع الرابع', ['فكرة']]]], 0, 0); } },
-  study: { icon: '📚', name: 'تلخيص درس', desc: 'للمذاكرة والمراجعة', build() { treeFrom(['عنوان الدرس', [['التعريف', ['المفهوم الأساسي', 'المصطلحات'], '📖'], ['الأفكار الرئيسية', ['الفكرة 1', 'الفكرة 2', 'الفكرة 3'], '💡'], ['أمثلة', ['مثال تطبيقي', 'مثال من الواقع'], '🧪'], ['ملاحظات مهمة', ['تنبيه', 'أخطاء شائعة'], '⚠️'], ['أسئلة المراجعة', ['سؤال 1', 'سؤال 2'], '❓'], ['المصادر', ['الكتاب', 'روابط'], '🔗']]], 0, 0); } },
-  project: { icon: '🚀', name: 'تخطيط مشروع', desc: 'أهداف، مهام، فريق، مخاطر', build() { doc.theme = 'ocean'; treeFrom(['اسم المشروع', [['الأهداف', ['هدف قصير المدى', 'هدف طويل المدى'], '🎯'], ['المهام', ['التحليل', 'التصميم', 'التنفيذ', 'الاختبار'], '✅'], ['الفريق', ['مدير المشروع', 'المطورون', 'المصممون'], '👥'], ['الميزانية', ['التكاليف', 'الموارد'], '💰'], ['الجدول الزمني', ['المرحلة 1', 'المرحلة 2'], '📅'], ['المخاطر', ['خطر محتمل', 'خطة بديلة'], '⚠️']]], 0, 0); } },
-  brain: { icon: '🌩️', name: 'عصف ذهني', desc: 'فكرة مع ملاحظات لاصقة', build() { doc.theme = 'candy'; mk('topic', { x: 0, y: 0, text: 'موضوع العصف الذهني' }); const cols = ['#fff2a8', '#ffd6e0', '#d6f5e3', '#d8ecff', '#ece0ff', '#ffe5cc']; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; mk('note', { x: Math.cos(a) * 380, y: Math.sin(a) * 250, text: 'فكرة ' + (i + 1), rot: (i % 2 ? 2 : -2), style: { fill: cols[i] } }); } } },
-  flow: { icon: '🔀', name: 'مخطط انسيابي', desc: 'خطوات وقرارات', build() { doc.auto = false; const s = mk('shape', { x: 0, y: -330, text: 'البداية', style: { shape: 'pill', fill: '#2bb673', color: '#fff', stroke: 'none' } }); const a = mk('shape', { x: 0, y: -200, text: 'إدخال البيانات', style: { shape: 'parallelogram' } }); const b = mk('shape', { x: 0, y: -60, text: 'معالجة', style: { shape: 'rounded' } }); const c = mk('shape', { x: 0, y: 100, text: 'هل النتيجة صحيحة؟', fixW: true, w: 220, h: 130, fixH: 130, style: { shape: 'diamond', fill: '#fff2a8' } }); const d = mk('shape', { x: 0, y: 270, text: 'عرض النتيجة', style: { shape: 'document' } }); const f = mk('shape', { x: 300, y: 100, text: 'تصحيح الخطأ', style: { shape: 'rounded', fill: '#ffd6e0' } }); const end = mk('shape', { x: 0, y: 400, text: 'النهاية', style: { shape: 'pill', fill: '#e8505b', color: '#fff', stroke: 'none' } }); addEdge(s.id, a.id); addEdge(a.id, b.id); addEdge(b.id, c.id); addEdge(c.id, d.id, { label: 'نعم' }); addEdge(c.id, f.id, { label: 'لا' }); addEdge(f.id, b.id, { style: 'elbow' }); addEdge(d.id, end.id); } },
-  org: { icon: '🏢', name: 'هيكل تنظيمي', desc: 'مدير وأقسام وفرق', build() { doc.auto = false; const ceo = mk('shape', { x: 0, y: -220, text: 'المدير العام', style: { shape: 'rounded', fill: '#2d2b55', color: '#fff', stroke: 'none', bold: true }, icon: '👔' }); const deps = ['الموارد البشرية', 'المالية', 'التقنية', 'التسويق']; const ic = ['👥', '💰', '💻', '📣']; deps.forEach((t, i) => { const x = (i - 1.5) * 230; const dn = mk('shape', { x, y: -60, text: t, icon: ic[i], style: { shape: 'rounded', fill: THEMES.classic.branches[i], color: '#fff', stroke: 'none' } }); addEdge(ceo.id, dn.id, { style: 'elbow', arrowEnd: false, orient: 'v' }); for (let j = 0; j < 2; j++) { const m = mk('shape', { x, y: 70 + j * 90, text: 'فريق ' + (j + 1), style: { shape: 'rounded' } }); addEdge(j ? doc.nodes[Object.keys(doc.nodes).slice(-2)[0]].id : dn.id, m.id, { style: 'elbow', arrowEnd: false, orient: 'v' }); } }); } },
-  swot: { icon: '🧭', name: 'تحليل SWOT', desc: 'قوة، ضعف، فرص، تهديدات', build() { doc.auto = false; doc.theme = 'classic'; mk('text', { x: 0, y: -300, text: 'تحليل SWOT', style: { size: 32, bold: true } }); const q = [['💪 نقاط القوة', '#d6f5e3', -170, -130], ['⚠️ نقاط الضعف', '#ffd6e0', 170, -130], ['🚀 الفرص', '#d8ecff', -170, 110], ['⛈️ التهديدات', '#ffe5cc', 170, 110]]; q.forEach(([t, c, x, y]) => mk('note', { x, y, text: t + '\n\n• \n• \n• ', fixW: true, w: 320, h: 220, fixH: 220, style: { fill: c, size: 17 } })); } },
-  compare: { icon: '⚖️', name: 'مقارنة', desc: 'مقارنة بين خيارين', build() { doc.theme = 'sunset'; treeFrom(['المقارنة', [['الخيار الأول', ['المميزات', 'العيوب', 'التكلفة'], '🅰️'], ['الخيار الثاني', ['المميزات', 'العيوب', 'التكلفة'], '🅱️']]], 0, 0); } },
-  timeline: { icon: '⏳', name: 'خط زمني', desc: 'أحداث متسلسلة', build() { doc.auto = false; const ev = ['البداية', 'المرحلة الأولى', 'المرحلة الثانية', 'المرحلة الثالثة', 'الإنجاز']; let prev = null; ev.forEach((t, i) => { const n = mk('shape', { x: (2 - i) * 240, y: i % 2 ? 60 : -60, text: t, icon: ['🚩', '1️⃣', '2️⃣', '3️⃣', '🏆'][i], style: { shape: 'pill', fill: THEMES.classic.branches[i], color: '#fff', stroke: 'none' } }); if (prev) addEdge(prev.id, n.id, { style: 'curve', w: 3 }); prev = n; }); } },
-  vision: { icon: '🌈', name: 'لوحة أحلام وأهداف', desc: 'صور وأهداف وملصقات', build() { doc.theme = 'pastel'; doc.auto = false; mk('topic', { x: 0, y: 0, text: 'أهدافي لهذا العام', icon: '🌟' }); const g = [['الصحة', '💪'], ['التعلم', '📚'], ['العمل', '💼'], ['السفر', '✈️'], ['العائلة', '👪'], ['المال', '💰']]; g.forEach(([t, e], i) => { const a = i / g.length * Math.PI * 2 - Math.PI / 2; const x = Math.cos(a) * 360, y = Math.sin(a) * 240; mk('note', { x, y: y + 20, text: t, rot: i % 2 ? 2 : -2, style: { fill: SWATCHES[18 + (i % 6)], size: 18, bold: true } }); mk('sticker', { x: x + 70, y: y - 60, w: 76, h: 76, emoji: e, rot: i % 2 ? -8 : 8 }); }); } },
+  mind: { cat: 'خرائط ذهنية', icon: '🧠', name: 'خريطة ذهنية', desc: 'فكرة مركزية مع فروع', build() { treeFrom(['الفكرة الرئيسية', [['الفرع الأول', ['فكرة', 'فكرة']], ['الفرع الثاني', ['فكرة']], ['الفرع الثالث', ['فكرة', 'فكرة']], ['الفرع الرابع', ['فكرة']]]], 0, 0); } },
+  study: { cat: 'تعليم ومذاكرة', icon: '📚', name: 'تلخيص درس', desc: 'للمذاكرة والمراجعة', build() { treeFrom(['عنوان الدرس', [['التعريف', ['المفهوم الأساسي', 'المصطلحات'], '📖'], ['الأفكار الرئيسية', ['الفكرة 1', 'الفكرة 2', 'الفكرة 3'], '💡'], ['أمثلة', ['مثال تطبيقي', 'مثال من الواقع'], '🧪'], ['ملاحظات مهمة', ['تنبيه', 'أخطاء شائعة'], '⚠️'], ['أسئلة المراجعة', ['سؤال 1', 'سؤال 2'], '❓'], ['المصادر', ['الكتاب', 'روابط'], '🔗']]], 0, 0); } },
+  project: { cat: 'تخطيط وعمل', icon: '🚀', name: 'تخطيط مشروع', desc: 'أهداف، مهام، فريق، مخاطر', build() { doc.theme = 'ocean'; treeFrom(['اسم المشروع', [['الأهداف', ['هدف قصير المدى', 'هدف طويل المدى'], '🎯'], ['المهام', ['التحليل', 'التصميم', 'التنفيذ', 'الاختبار'], '✅'], ['الفريق', ['مدير المشروع', 'المطورون', 'المصممون'], '👥'], ['الميزانية', ['التكاليف', 'الموارد'], '💰'], ['الجدول الزمني', ['المرحلة 1', 'المرحلة 2'], '📅'], ['المخاطر', ['خطر محتمل', 'خطة بديلة'], '⚠️']]], 0, 0); } },
+  brain: { cat: 'خرائط ذهنية', icon: '🌩️', name: 'عصف ذهني', desc: 'فكرة مع ملاحظات لاصقة', build() { doc.theme = 'candy'; mk('topic', { x: 0, y: 0, text: 'موضوع العصف الذهني' }); const cols = ['#fff2a8', '#ffd6e0', '#d6f5e3', '#d8ecff', '#ece0ff', '#ffe5cc']; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; mk('note', { x: Math.cos(a) * 380, y: Math.sin(a) * 250, text: 'فكرة ' + (i + 1), rot: (i % 2 ? 2 : -2), style: { fill: cols[i] } }); } } },
+  flow: { cat: 'مخططات', icon: '🔀', name: 'مخطط انسيابي', desc: 'خطوات وقرارات', build() { doc.auto = false; const s = mk('shape', { x: 0, y: -330, text: 'البداية', style: { shape: 'pill', fill: '#2bb673', color: '#fff', stroke: 'none' } }); const a = mk('shape', { x: 0, y: -200, text: 'إدخال البيانات', style: { shape: 'parallelogram' } }); const b = mk('shape', { x: 0, y: -60, text: 'معالجة', style: { shape: 'rounded' } }); const c = mk('shape', { x: 0, y: 100, text: 'هل النتيجة صحيحة؟', fixW: true, w: 220, h: 130, fixH: 130, style: { shape: 'diamond', fill: '#fff2a8' } }); const d = mk('shape', { x: 0, y: 270, text: 'عرض النتيجة', style: { shape: 'document' } }); const f = mk('shape', { x: 300, y: 100, text: 'تصحيح الخطأ', style: { shape: 'rounded', fill: '#ffd6e0' } }); const end = mk('shape', { x: 0, y: 400, text: 'النهاية', style: { shape: 'pill', fill: '#e8505b', color: '#fff', stroke: 'none' } }); addEdge(s.id, a.id); addEdge(a.id, b.id); addEdge(b.id, c.id); addEdge(c.id, d.id, { label: 'نعم' }); addEdge(c.id, f.id, { label: 'لا' }); addEdge(f.id, b.id, { style: 'elbow' }); addEdge(d.id, end.id); } },
+  org: { cat: 'مخططات', icon: '🏢', name: 'هيكل تنظيمي', desc: 'مدير وأقسام وفرق', build() { doc.auto = false; const ceo = mk('shape', { x: 0, y: -220, text: 'المدير العام', style: { shape: 'rounded', fill: '#2d2b55', color: '#fff', stroke: 'none', bold: true }, icon: '👔' }); const deps = ['الموارد البشرية', 'المالية', 'التقنية', 'التسويق']; const ic = ['👥', '💰', '💻', '📣']; deps.forEach((t, i) => { const x = (i - 1.5) * 230; const dn = mk('shape', { x, y: -60, text: t, icon: ic[i], style: { shape: 'rounded', fill: THEMES.classic.branches[i], color: '#fff', stroke: 'none' } }); addEdge(ceo.id, dn.id, { style: 'elbow', arrowEnd: false, orient: 'v' }); for (let j = 0; j < 2; j++) { const m = mk('shape', { x, y: 70 + j * 90, text: 'فريق ' + (j + 1), style: { shape: 'rounded' } }); addEdge(j ? doc.nodes[Object.keys(doc.nodes).slice(-2)[0]].id : dn.id, m.id, { style: 'elbow', arrowEnd: false, orient: 'v' }); } }); } },
+  swot: { cat: 'تخطيط وعمل', icon: '🧭', name: 'تحليل SWOT', desc: 'قوة، ضعف، فرص، تهديدات', build() { doc.auto = false; doc.theme = 'classic'; mk('text', { x: 0, y: -300, text: 'تحليل SWOT', style: { size: 32, bold: true } }); const q = [['💪 نقاط القوة', '#d6f5e3', -170, -130], ['⚠️ نقاط الضعف', '#ffd6e0', 170, -130], ['🚀 الفرص', '#d8ecff', -170, 110], ['⛈️ التهديدات', '#ffe5cc', 170, 110]]; q.forEach(([t, c, x, y]) => mk('note', { x, y, text: t + '\n\n• \n• \n• ', fixW: true, w: 320, h: 220, fixH: 220, style: { fill: c, size: 17 } })); } },
+  compare: { cat: 'تعليم ومذاكرة', icon: '⚖️', name: 'مقارنة', desc: 'مقارنة بين خيارين', build() { doc.theme = 'sunset'; treeFrom(['المقارنة', [['الخيار الأول', ['المميزات', 'العيوب', 'التكلفة'], '🅰️'], ['الخيار الثاني', ['المميزات', 'العيوب', 'التكلفة'], '🅱️']]], 0, 0); } },
+  timeline: { cat: 'مخططات', icon: '⏳', name: 'خط زمني', desc: 'أحداث متسلسلة', build() { doc.auto = false; const ev = ['البداية', 'المرحلة الأولى', 'المرحلة الثانية', 'المرحلة الثالثة', 'الإنجاز']; let prev = null; ev.forEach((t, i) => { const n = mk('shape', { x: (2 - i) * 240, y: i % 2 ? 60 : -60, text: t, icon: ['🚩', '1️⃣', '2️⃣', '3️⃣', '🏆'][i], style: { shape: 'pill', fill: THEMES.classic.branches[i], color: '#fff', stroke: 'none' } }); if (prev) addEdge(prev.id, n.id, { style: 'curve', w: 3 }); prev = n; }); } },
+  vision: { cat: 'تخطيط وعمل', icon: '🌈', name: 'لوحة أحلام وأهداف', desc: 'صور وأهداف وملصقات', build() { doc.theme = 'pastel'; doc.auto = false; mk('topic', { x: 0, y: 0, text: 'أهدافي لهذا العام', icon: '🌟' }); const g = [['الصحة', '💪'], ['التعلم', '📚'], ['العمل', '💼'], ['السفر', '✈️'], ['العائلة', '👪'], ['المال', '💰']]; g.forEach(([t, e], i) => { const a = i / g.length * Math.PI * 2 - Math.PI / 2; const x = Math.cos(a) * 360, y = Math.sin(a) * 240; mk('note', { x, y: y + 20, text: t, rot: i % 2 ? 2 : -2, style: { fill: SWATCHES[18 + (i % 6)], size: 18, bold: true } }); mk('sticker', { x: x + 70, y: y - 60, w: 76, h: 76, emoji: e, rot: i % 2 ? -8 : 8 }); }); } },
+
+  tree: { cat: 'خرائط ذهنية', icon: '🌳', name: 'شجرة هرمية', desc: 'من الأعلى للأسفل', build() { doc.layout = 'down'; doc.theme = 'nature'; treeFrom(['الموضوع', [['القسم الأول', ['فرع', 'فرع']], ['القسم الثاني', ['فرع', 'فرع', 'فرع']], ['القسم الثالث', ['فرع']]]], 0, 0); } },
+  org2: { cat: 'مخططات', icon: '🏛️', name: 'هيكل تنظيمي تلقائي', desc: 'يترتب وحده عند الإضافة', build() { doc.layout = 'org'; doc.theme = 'ocean'; treeFrom(['المدير العام', [['الشؤون الإدارية', ['الموارد البشرية', 'المشتريات']], ['الشؤون المالية', ['المحاسبة', 'الميزانية']], ['الشؤون الفنية', ['التطوير', 'الدعم الفني', 'الجودة']]]], 0, 0); } },
+  timeline2: { cat: 'مخططات', icon: '🕰️', name: 'خط زمني تلقائي', desc: 'أحداث فوق الخط وتحته', build() { doc.layout = 'timeline'; doc.theme = 'sunset'; treeFrom(['المسيرة', [['البداية', ['حدث مهم']], ['المرحلة الأولى', ['إنجاز', 'تحدٍّ']], ['المرحلة الثانية', ['إنجاز']], ['المرحلة الثالثة', ['إنجاز', 'إنجاز']], ['اليوم', ['النتيجة']]]], 0, 0); } },
+  fish: { cat: 'مخططات', icon: '🐟', name: 'عظم السمكة', desc: 'أسباب المشكلة في ست فئات', build() { doc.layout = 'fishbone'; doc.theme = 'classic'; treeFrom(['المشكلة', [['الأفراد', ['نقص التدريب', 'ضغط العمل']], ['الأساليب', ['إجراءات غير واضحة']], ['الأدوات', ['أجهزة قديمة', 'أعطال متكررة']], ['المواد', ['جودة منخفضة']], ['البيئة', ['ضوضاء', 'إضاءة ضعيفة']], ['القياس', ['بيانات غير دقيقة']]]], 0, 0); } },
+  fiqh: { cat: 'علوم شرعية', icon: '📜', name: 'تشجير مسألة فقهية', desc: 'الصورة، الأقوال، الأدلة، الترجيح', build() { doc.theme = 'paper'; doc.font = 'Noto Naskh Arabic'; treeFrom(['المسألة', [['تصوير المسألة', ['التعريف', 'محل النزاع']], ['القول الأول', ['القائلون به', 'أدلتهم', 'وجه الدلالة']], ['القول الثاني', ['القائلون به', 'أدلتهم', 'وجه الدلالة']], ['المناقشة', ['الاعتراض', 'الجواب']], ['الترجيح', ['القول الراجح', 'سبب الترجيح']], ['ثمرة الخلاف', ['فائدة']]]], 0, 0); } },
+  term: { cat: 'علوم شرعية', icon: '🔤', name: 'تحليل مصطلح', desc: 'لغة واصطلاحاً ومحترزات', build() { doc.theme = 'paper'; doc.font = 'Noto Naskh Arabic'; doc.layout = 'right'; treeFrom(['المصطلح', [['التعريف لغة', ['الأصل اللغوي', 'المعنى']], ['التعريف اصطلاحاً', ['التعريف المختار', 'شرح التعريف']], ['المحترزات', ['قيد أول', 'قيد ثانٍ']], ['العلاقة بين المعنيين'], ['أمثلة'], ['ألفاظ ذات صلة']]], 0, 0); } },
+  matn: { cat: 'علوم شرعية', icon: '📖', name: 'تقسيم متن', desc: 'كتب وأبواب وفصول', build() { doc.layout = 'down'; doc.theme = 'paper'; doc.font = 'Noto Naskh Arabic'; treeFrom(['اسم المتن', [['كتاب الطهارة', ['باب المياه', 'باب الوضوء']], ['كتاب الصلاة', ['باب الأذان', 'باب الشروط']], ['كتاب الزكاة', ['باب الأنصبة']]]], 0, 0); } },
+  book: { cat: 'تعليم ومذاكرة', icon: '📘', name: 'تلخيص كتاب', desc: 'الفكرة، الفصول، الفوائد', build() { doc.theme = 'ocean'; treeFrom(['عنوان الكتاب', [['المؤلف', ['نبذة']], ['فكرة الكتاب', ['المشكلة', 'الحل']], ['الفصول', ['الفصل الأول', 'الفصل الثاني', 'الفصل الثالث']], ['أهم الفوائد', ['فائدة', 'فائدة']], ['اقتباسات'], ['رأيي في الكتاب']]], 0, 0); } },
+  kwl: { cat: 'تعليم ومذاكرة', icon: '🧾', name: 'جدول ماذا أعرف', desc: 'أعرف، أريد أن أعرف، تعلّمت', build() { doc.auto = false; doc.theme = 'pastel'; mk('text', { x: 0, y: -250, text: 'الموضوع', style: { size: 30, bold: true } }); [['ماذا أعرف؟', '#d6f5e3', 360], ['ماذا أريد أن أعرف؟', '#d8ecff', 0], ['ماذا تعلّمت؟', '#ffe5cc', -360]].forEach(([t, c, x]) => mk('note', { x, y: 0, text: t + '\n\n• \n• \n• ', fixW: true, w: 320, h: 360, fixH: 360, style: { fill: c, size: 18 } })); } },
+  smart: { cat: 'تخطيط وعمل', icon: '🎯', name: 'هدف ذكي SMART', desc: 'محدد، قابل للقياس...', build() { doc.theme = 'candy'; treeFrom(['هدفي', [['محدد', ['ماذا أريد بالضبط؟']], ['قابل للقياس', ['كيف أعرف أني وصلت؟']], ['قابل للتحقيق', ['ما الموارد المتاحة؟']], ['واقعي', ['لماذا هو مهم؟']], ['محدد بوقت', ['متى أنجزه؟']]]], 0, 0); } },
+  week: { cat: 'تخطيط وعمل', icon: '🗓️', name: 'خطة أسبوعية', desc: 'سبعة أيام ومهامها', build() { doc.layout = 'down'; doc.theme = 'classic'; treeFrom(['خطة الأسبوع', ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'].map(d => [d, ['مهمة', 'مهمة']])], 0, 0); } },
+  family: { cat: 'مخططات', icon: '👪', name: 'شجرة عائلة', desc: 'أجيال من الأعلى للأسفل', build() { doc.layout = 'org'; doc.theme = 'paper'; treeFrom(['الجد', [['الابن الأول', ['حفيد', 'حفيد']], ['الابن الثاني', ['حفيد']], ['البنت', ['حفيد', 'حفيد']]]], 0, 0); } },
+  cycle: { cat: 'مخططات', icon: '🔄', name: 'دورة', desc: 'مراحل متكررة في حلقة', build() { doc.auto = false; doc.theme = 'nature'; mk('shape', { x: 0, y: 0, text: 'الدورة', fixW: true, w: 170, h: 170, fixH: 170, style: { shape: 'circle', metal: 'gold3d', size: 22, bold: true } }); const st = ['التخطيط', 'التنفيذ', 'المراجعة', 'التحسين', 'التوثيق'], N = st.length, ids = []; st.forEach((t, i) => { const a = -Math.PI / 2 + i / N * Math.PI * 2, n = mk('shape', { x: Math.cos(a) * 330, y: Math.sin(a) * 250, text: t, style: { shape: 'pill', fill: THEMES.nature.branches[i], color: '#fff', stroke: 'none', bold: true } }); ids.push(n.id); }); ids.forEach((id, i) => addEdge(id, ids[(i + 1) % N], { style: 'curve', w: 3 })); } },
+  venn: { cat: 'تعليم ومذاكرة', icon: '⭕', name: 'مقارنة بالدوائر', desc: 'أوجه الشبه والاختلاف', build() { doc.auto = false; doc.theme = 'classic'; mk('shape', { x: 140, y: 0, text: 'الأول\n\n•\n•', fixW: true, w: 380, h: 380, fixH: 380, style: { shape: 'circle', fill: '#2d9cdb', color: '#0d2a40', stroke: '#2d9cdb', opacity: .55, size: 20 } }); mk('shape', { x: -140, y: 0, text: 'الثاني\n\n•\n•', fixW: true, w: 380, h: 380, fixH: 380, style: { shape: 'circle', fill: '#f9a03f', color: '#40250a', stroke: '#f9a03f', opacity: .55, size: 20 } }); mk('text', { x: 0, y: 0, text: 'المشترك', style: { bold: true, size: 18 } }); mk('text', { x: 0, y: -250, text: 'وجه المقارنة', style: { size: 28, bold: true } }); } },
+  honor: { cat: 'تخطيط وعمل', icon: '🏅', name: 'لوحة الشرف', desc: 'أشكال ذهبية وفضية', build() { doc.auto = false; doc.theme = 'paper'; doc.bgColor = '#2b2419'; mk('shape', { x: 0, y: -230, text: 'لوحة الشرف', fixW: true, w: 420, h: 90, fixH: 90, style: { shape: 'pill', metal: 'gold3d', size: 34, bold: true } }); [['المركز الأول', 'gold3d', 0, -40, 200], ['المركز الثاني', 'silver3d', 300, 10, 170], ['المركز الثالث', 'gold', -300, 10, 170]].forEach(([t, m, x, y, z]) => { mk('shape', { x, y, text: t + '\nالاسم', fixW: true, w: z, h: z, fixH: z, style: { shape: 'circle', metal: m, size: 19, bold: true } }); }); mk('shape', { x: 0, y: 190, text: 'أحسنتم وبارك الله فيكم', fixW: true, w: 460, h: 70, fixH: 70, style: { shape: 'rounded', metal: 'silver', size: 22 } }); } },
 };
 function loadTemplate(k) {
   const go = () => { const b = snap(); const keepAssets = doc.assets; doc = newDoc(); doc.assets = keepAssets; doc.title = TEMPLATES[k].name; TEMPLATES[k].build(); doc.assets = keepAssets; sel.clear(); selEdge = null; undoStack.push(b); currentPath = null; refresh(); fit(); setDirty(true); toast('تم تحميل قالب: ' + TEMPLATES[k].name); };
@@ -1482,13 +1885,14 @@ function outlineText() {
 }
 
 /* ---------------- التصدير ---------------- */
-function buildExportSVG(transparent) {
+function buildExportSVG(transparent, fontCSS) {
   exporting = true; render();
   const bb = $('#content').getBBox();
   const pad = 40, x = bb.x - pad, y = bb.y - pad, w = bb.width + pad * 2, h = bb.height + pad * 2;
   const out = document.createElementNS(NS, 'svg');
   out.setAttribute('xmlns', NS); out.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
   out.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); out.setAttribute('width', w); out.setAttribute('height', h);
+  if (fontCSS) { const st = document.createElementNS(NS, 'style'); st.textContent = fontCSS; out.appendChild(st); }
   out.appendChild($('#sdefs').cloneNode(true)); out.appendChild(ddefs.cloneNode(true));
   if (!transparent) el('rect', { x, y, width: w, height: h, fill: doc.bgColor || TH().bg }, out);
   out.appendChild($('#content').cloneNode(true));
@@ -1496,7 +1900,7 @@ function buildExportSVG(transparent) {
   return { svg: new XMLSerializer().serializeToString(out), w, h };
 }
 async function renderPNG(scale, transparent, type) {
-  const { svg: s, w, h } = buildExportSVG(transparent);
+  const { svg: s, w, h } = buildExportSVG(transparent, await fontEmbedCSS());
   let sc = scale; const maxSide = 16000, maxArea = 2.4e8;
   sc = Math.min(sc, maxSide / w, maxSide / h, Math.sqrt(maxArea / (w * h)));
   const url = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml;charset=utf-8' }));
@@ -1515,7 +1919,7 @@ async function exportImage(type, opts = {}) {
   const scale = opts.scale || 3, transparent = !!opts.transparent;
   toast('جارٍ إنشاء الصورة…');
   try {
-    if (type === 'svg') { const { svg: s } = buildExportSVG(transparent); const p = await API.saveText(s, safeName('svg'), 'svg'); if (!isErr(p) && p) savedToast(p, 'تم حفظ الرسم ✓'); return; }
+    if (type === 'svg') { const { svg: s } = buildExportSVG(transparent, await fontEmbedCSS()); const p = await API.saveText(s, safeName('svg'), 'svg'); if (!isErr(p) && p) savedToast(p, 'تم حفظ الرسم ✓'); return; }
     const r = await renderPNG(type === 'pdf' ? Math.max(scale, 3) : scale, transparent && type === 'png', type);
     const data = type === 'jpg' ? r.canvas.toDataURL('image/jpeg', .93) : r.canvas.toDataURL('image/png');
     const p = await API.saveImage(data, safeName(type), type);
@@ -1532,13 +1936,13 @@ function exportDialog(type) {
   <div class="row"><label>الدقة</label><select id="exScale">${[1, 2, 3, 4, 6, 8].map(s => `<option value="${s}" ${s === 3 ? 'selected' : ''}>${s}× ${s >= 4 ? '(دقة عالية جداً)' : s === 3 ? '(موصى بها)' : ''}</option>`).join('')}</select></div>
   ${type === 'png' ? '<label class="check"><input type="checkbox" id="exTr"> خلفية شفافة</label>' : ''}
   <div class="hint">كلما زادت الدقة كانت الصورة أوضح عند الطباعة والتكبير، لكن حجم الملف أكبر.</div>
-  <div class="foot"><button class="btn on" id="exGo">📤 تصدير</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
+  <div class="foot"><button class="btn on" id="exGo">تصدير</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
   $('#exGo').onclick = () => { const sc = +$('#exScale').value, tr = type === 'png' && $('#exTr').checked; closeModal(); exportImage(type, { scale: sc, transparent: tr }); };
 }
 
 /* ---------------- الحفظ والفتح ---------------- */
 function serialize(withMeta) {
-  const used = new Set(Object.values(doc.nodes).filter(n => n.img).map(n => n.img.asset));
+  const used = new Set(Object.values(doc.nodes).flatMap(n => [n.img && n.img.asset, n.bgimg && n.bgimg.asset]).filter(Boolean));
   const assets = {}; for (const a of used) if (doc.assets[a]) assets[a] = doc.assets[a];
   const d = Object.assign({}, doc, { assets: undefined });
   const o = { app: 'VisualMapper', v: 1, doc: d, assets };
@@ -1548,7 +1952,7 @@ function serialize(withMeta) {
 function loadSerialized(text, path) {
   const o = JSON.parse(text);
   if (!o || !o.doc || !o.doc.nodes) throw new Error('ملف غير صالح');
-  doc = Object.assign(newDoc(), o.doc); doc.assets = o.assets || {};
+  doc = Object.assign(newDoc(), { font: 'Segoe UI' }, o.doc); doc.assets = o.assets || {};
   for (const k in blobCache) { try { URL.revokeObjectURL(blobCache[k]); } catch (e) { } delete blobCache[k]; }
   sel.clear(); selEdge = null; undoStack = []; redoStack = []; currentPath = path || null;
   refresh(); renderLib();
@@ -1578,6 +1982,82 @@ function newDocAction() {
 }
 function doAutosave() { try { const s = serialize(true); API.autosave(s); } catch (e) { console.warn(e); } }
 
+/* ---------------- العرض التقديمي ---------------- */
+let presenting = false, PR = { steps: [], i: 0, reveal: false, anim: null };
+function presSteps() {
+  buildTree(); const hid = hiddenSet(), steps = [];
+  const roots = Object.values(doc.nodes).filter(n => !n.parent && kidsOf(n.id).length).sort((a, b) => kidsOf(b.id).length - kidsOf(a.id).length);
+  const all = new Set(Object.keys(doc.nodes).filter(id => !hid.has(id)));
+  steps.push({ ids: all, focus: null, title: 'الخريطة كاملة' });
+  for (const r of roots) {
+    const ks = kidsOf(r.id).filter(k => !hid.has(k.id));
+    const L = LAY();
+    const ordered = L === 'map' ? [...ks.filter(k => k.side !== -1), ...ks.filter(k => k.side === -1)] : ks;
+    steps.push({ ids: new Set([r.id]), focus: new Set([r.id]), root: r.id, title: r.text });
+    const shown = new Set([r.id]);
+    for (const k of ordered) {
+      const sub = new Set([k.id, ...descendants(k.id).filter(d => !hid.has(d.id)).map(d => d.id)]);
+      sub.forEach(x => shown.add(x));
+      steps.push({ ids: new Set([...sub, r.id]), focus: new Set([...sub, r.id]), root: r.id, shown: new Set(shown), title: k.text });
+    }
+  }
+  steps.push({ ids: all, focus: null, title: 'الخريطة كاملة' });
+  return steps;
+}
+function startPresent() {
+  if (!Object.keys(doc.nodes).length) return toast('الخريطة فارغة');
+  if (editing) commitEdit(); if (crop) endCrop();
+  presenting = true; sel.clear(); selEdge = null; PR.steps = presSteps(); PR.i = 0; PR.saved = { ...view };
+  document.body.classList.add('presenting');
+  try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { }
+  $('#pReveal').classList.toggle('on', PR.reveal);
+  setTimeout(() => presGo(0, true), 60);
+}
+function stopPresent() {
+  presenting = false; document.body.classList.remove('presenting');
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
+  render(); setTimeout(() => { view = PR.saved || view; applyView(); fit(); }, 60);
+}
+function presApply() {
+  const st = PR.steps[PR.i]; if (!st) return;
+  render();
+  const isRevealHidden = id => PR.reveal && st.shown && T.rootOf[id] === st.root && !st.shown.has(id);
+  for (const id in nodeEls) {
+    const g = nodeEls[id];
+    if (isRevealHidden(id)) g.setAttribute('opacity', 0);
+    else if (st.focus && !st.focus.has(id)) g.setAttribute('opacity', .18);
+  }
+  $$('#gBranches [data-bid]').forEach(b => { const id = b.dataset.bid; if (isRevealHidden(id)) b.setAttribute('opacity', 0); else if (st.focus && !st.focus.has(id)) b.setAttribute('opacity', .15); });
+  $$('#gEdges [data-eid]').forEach(g => { const e = doc.edges[g.dataset.eid]; if (!e) return; if (isRevealHidden(e.from) || isRevealHidden(e.to)) g.setAttribute('opacity', 0); else if (st.focus && !(st.focus.has(e.from) && st.focus.has(e.to))) g.setAttribute('opacity', .15); });
+  gToggles.innerHTML = '';
+  $('#pCount').textContent = `${PR.i + 1} / ${PR.steps.length}`;
+}
+function presGo(i, instant) {
+  PR.i = clamp(i, 0, PR.steps.length - 1); presApply();
+  const st = PR.steps[PR.i], b = contentBox(st.ids); if (!b) return;
+  const r = svg.getBoundingClientRect(), m = 90;
+  const k = clamp(Math.min((r.width - m * 2) / b.w, (r.height - m * 2) / b.h), .1, 2.2);
+  const to = { k, x: r.width / 2 - (b.x + b.w / 2) * k, y: r.height / 2 - (b.y + b.h / 2) * k };
+  cancelAnimationFrame(PR.anim);
+  if (instant) { view = to; applyView(); return; }
+  const from = { ...view }, t0 = performance.now(), D = 650;
+  const stepA = now => { const t = Math.min(1, (now - t0) / D), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; view = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; applyView(); if (t < 1) PR.anim = requestAnimationFrame(stepA); };
+  PR.anim = requestAnimationFrame(stepA);
+}
+function presKey(e) {
+  const k = e.key;
+  if (k === 'Escape') { e.preventDefault(); stopPresent(); }
+  else if (['ArrowLeft', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); presGo(PR.i + 1); }
+  else if (['ArrowRight', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); presGo(PR.i - 1); }
+  else if (k === 'Home') presGo(0); else if (k === 'End') presGo(PR.steps.length - 1);
+}
+$('#presClick').addEventListener('click', () => presGo(PR.i + 1));
+$('#presClick').addEventListener('contextmenu', e => { e.preventDefault(); presGo(PR.i - 1); });
+$('#presClick').addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(view.k * Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+$('#pNext').onclick = () => presGo(PR.i + 1); $('#pPrev').onclick = () => presGo(PR.i - 1); $('#pExit').onclick = stopPresent;
+$('#pReveal').onclick = () => { PR.reveal = !PR.reveal; $('#pReveal').classList.toggle('on', PR.reveal); presApply(); };
+document.addEventListener('fullscreenchange', () => { if (presenting) setTimeout(() => presGo(PR.i, true), 80); });
+
 /* ---------------- البحث ---------------- */
 let findHits = [], findIdx = 0;
 function openFind() { $('#search').classList.add('show'); $('#searchIn').focus(); $('#searchIn').select(); }
@@ -1597,12 +2077,13 @@ function showHit() {
 function showMenu(m, x, y) { hideMenus(); m.classList.add('show'); const r = m.getBoundingClientRect(); m.style.left = Math.min(x, innerWidth - r.width - 8) + 'px'; m.style.top = Math.min(y, innerHeight - r.height - 8) + 'px'; }
 function hideMenus() { $$('.menu').forEach(m => m.classList.remove('show')); }
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.menu') && !e.target.closest('[data-menu]')) hideMenus(); });
-$$('[data-menu]').forEach(b => b.addEventListener('click', e => { const m = $('#' + b.dataset.menu); if (m.classList.contains('show')) return hideMenus(); const r = b.getBoundingClientRect(); showMenu(m, r.right - 230, r.bottom + 4); m.style.left = Math.max(8, r.right - m.offsetWidth) + 'px'; }));
+$$('[data-menu]').forEach(b => b.addEventListener('click', e => { const m = $('#' + b.dataset.menu); if (m.id === 'layoutMenu') $$('#layoutMenu [data-layout]').forEach(x => x.classList.toggle('on', x.dataset.layout === LAY())); if (m.classList.contains('show')) return hideMenus(); const r = b.getBoundingClientRect(); showMenu(m, r.right - 230, r.bottom + 4); m.style.left = Math.max(8, r.right - m.offsetWidth) + 'px'; }));
 document.addEventListener('click', e => {
   const b = e.target.closest('.menu [data-act], header [data-act], #search [data-act]'); if (!b) return;
   const m = b.closest('.menu'); const at = m && m.id === 'ctx' ? { x: +m.dataset.x, y: +m.dataset.y } : null;
   hideMenus(); runAct(b.dataset.act, b, at);
 });
+$('#layoutMenu').addEventListener('click', e => { const b = e.target.closest('[data-layout]'); if (!b) return; hideMenus(); setLayout(b.dataset.layout); });
 function openModal(html) { $('#modalBox').innerHTML = html; $('#modal').classList.add('show'); }
 function closeModal() { $('#modal').classList.remove('show'); }
 $('#modal').addEventListener('pointerdown', e => { if (e.target.id === 'modal') closeModal(); });
@@ -1617,7 +2098,7 @@ function editEdgeLabel(id) {
   $('#elOk').onclick = ok; $('#elIn').addEventListener('keydown', ev => { if (ev.key === 'Enter') ok(); }); setTimeout(() => $('#elIn').focus(), 30);
 }
 function importTextDialog() {
-  openModal(`<h2>📝 إنشاء خريطة من نص</h2><div class="hint" style="margin-bottom:8px">اكتب أو الصق قائمة. السطر الأول هو الفكرة الرئيسية، والمسافات البادئة أو الشرطات (-) أو العناوين (#) تحدد الفروع.</div>
+  openModal(`<h2>إنشاء خريطة من نص</h2><div class="hint" style="margin-bottom:8px">اكتب أو الصق قائمة. السطر الأول هو الفكرة الرئيسية، والمسافات البادئة أو الشرطات (-) أو العناوين (#) تحدد الفروع.</div>
   <textarea id="olIn" dir="auto">الطاقة المتجددة
 - الطاقة الشمسية
   - الألواح الكهروضوئية
@@ -1629,24 +2110,24 @@ function importTextDialog() {
   - نظيفة
   - مستدامة</textarea>
   <label class="check"><input type="checkbox" id="olRep"> استبدال الخريطة الحالية</label>
-  <div class="foot"><button class="btn on" id="olGo">✨ إنشاء الخريطة</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
+  <div class="foot"><button class="btn on" id="olGo">إنشاء الخريطة</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`);
   $('#olGo').onclick = () => { const t = $('#olIn').value, r = $('#olRep').checked; closeModal(); importOutline(t, r); };
 }
 function exportTextDialog() {
   const t = outlineText();
-  openModal(`<h2>📝 الخريطة كنص منظم</h2><textarea id="olOut" dir="auto" readonly>${esc(t)}</textarea><div class="foot"><button class="btn on" id="olCopy">📋 نسخ</button><button class="btn" id="olSave">💾 حفظ كملف</button><button class="btn" onclick="closeModal()">إغلاق</button></div>`);
+  openModal(`<h2>الخريطة كنص منظم</h2><textarea id="olOut" dir="auto" readonly>${esc(t)}</textarea><div class="foot"><button class="btn on" id="olCopy">نسخ</button><button class="btn" id="olSave">حفظ كملف</button><button class="btn" onclick="closeModal()">إغلاق</button></div>`);
   $('#olCopy').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('تم النسخ ✓'); } catch (e) { $('#olOut').select(); document.execCommand('copy'); toast('تم النسخ ✓'); } };
   $('#olSave').onclick = async () => { const p = await API.saveText(t, safeName('txt'), 'txt'); if (!isErr(p) && p) savedToast(p, 'تم الحفظ ✓', true); };
 }
 let toastT;
 function toast(m) { const t = $('#toast'); t.classList.remove('act'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 function fmtPath(p) { return String(p || '').split(/[\\/]+/).filter(Boolean).map(x => `<bdi>${esc(x)}</bdi>`).join(' <span style="opacity:.5">‹</span> '); }
-function isErr(r) { if (r && typeof r === 'object' && r.error) { openModal(`<h2>⚠️ تعذر إكمال العملية</h2><p style="line-height:1.8">حدث خطأ أثناء الحفظ أو الفتح:</p><p class="hint" style="direction:ltr;text-align:left">${esc(r.error)}</p><p class="hint">جرّب الحفظ في مجلد آخر مثل سطح المكتب، وتأكد أن الملف غير مفتوح في برنامج آخر.</p><div class="foot"><button class="btn on" onclick="closeModal()">حسناً</button></div>`); return true; } return false; }
+function isErr(r) { if (r && typeof r === 'object' && r.error) { openModal(`<h2>تعذر إكمال العملية</h2><p style="line-height:1.8">حدث خطأ أثناء الحفظ أو الفتح:</p><p class="hint" style="direction:ltr;text-align:left">${esc(r.error)}</p><p class="hint">جرّب الحفظ في مجلد آخر مثل سطح المكتب، وتأكد أن الملف غير مفتوح في برنامج آخر.</p><div class="foot"><button class="btn on" onclick="closeModal()">حسناً</button></div>`); return true; } return false; }
 function savedToast(path, title, canOpen) {
   if (!API.py) { toast(title + ' — تجده في مجلد التنزيلات (Downloads)'); return; }
   if (typeof path !== 'string') { toast(title); return; }
   const t = $('#toast'); clearTimeout(toastT);
-  t.innerHTML = `<b>${esc(title)}</b><span class="tpath">${fmtPath(path)}</span><button data-t="folder">📂 فتح المجلد</button>${canOpen ? '<button data-t="open">👁️ فتح الملف</button>' : ''}<button class="x" data-t="x">✕</button>`;
+  t.innerHTML = `<b>${esc(title)}</b><span class="tpath">${fmtPath(path)}</span><button data-t="folder">فتح المجلد</button>${canOpen ? '<button data-t="open">فتح الملف</button>' : ''}<button class="x" data-t="x">✕</button>`;
   t.classList.add('show', 'act');
   t.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'folder') API.py.show_in_folder(path); if (b.dataset.t === 'open') API.py.open_file(path); t.classList.remove('show', 'act'); };
   toastT = setTimeout(() => t.classList.remove('show', 'act'), 9000);
@@ -1655,10 +2136,10 @@ function savedToast(path, title, canOpen) {
 async function recentDialog() {
   if (!API.py) return toast('هذه الميزة تعمل في نسخة ويندوز');
   const list = await API.py.recent_files(), info = await API.py.info();
-  openModal(`<h2>🕘 الملفات الأخيرة</h2>
-  ${list.length ? list.map((r, i) => `<div class="recent"><span style="font-size:26px">🗺️</span><div class="grow"><div class="nm">${esc(r.name)}</div><div class="pt">${fmtPath(r.folder)}</div><div class="hint">آخر تعديل: ${esc(r.time)}</div></div><button class="btn on" data-ro="${i}">فتح</button><button class="btn" data-rf="${i}" title="فتح المجلد">📂</button></div>`).join('') : '<p class="hint">لا توجد ملفات محفوظة بعد. اضغط «حفظ» لحفظ خريطتك الأولى.</p>'}
-  <p class="hint">📁 مجلد الخرائط الافتراضي:<br><span>${fmtPath(info.maps_dir)}</span></p>
-  <div class="foot"><button class="btn" id="rMaps">📂 فتح مجلد الخرائط</button><button class="btn" onclick="closeModal()">إغلاق</button></div>`);
+  openModal(`<h2>الملفات الأخيرة</h2>
+  ${list.length ? list.map((r, i) => `<div class="recent"><span style="font-size:26px"></span><div class="grow"><div class="nm">${esc(r.name)}</div><div class="pt">${fmtPath(r.folder)}</div><div class="hint">آخر تعديل: ${esc(r.time)}</div></div><button class="btn on" data-ro="${i}">فتح</button><button class="btn" data-rf="${i}" title="فتح المجلد"></button></div>`).join('') : '<p class="hint">لا توجد ملفات محفوظة بعد. اضغط «حفظ» لحفظ خريطتك الأولى.</p>'}
+  <p class="hint">مجلد الخرائط الافتراضي:<br><span>${fmtPath(info.maps_dir)}</span></p>
+  <div class="foot"><button class="btn" id="rMaps">فتح مجلد الخرائط</button><button class="btn" onclick="closeModal()">إغلاق</button></div>`);
   $('#rMaps').onclick = () => API.py.open_maps_folder();
   $('#modalBox').onclick = async e => {
     const o = e.target.closest('[data-ro]'), f = e.target.closest('[data-rf]');
@@ -1670,7 +2151,7 @@ async function recentDialog() {
     }
   };
 }
-function updateStatus() { $('#stat').textContent = `${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة`; const fp = $('#filepath'); fp.innerHTML = currentPath ? '📄 ' + fmtPath(currentPath) : (API.py ? '📄 غير محفوظة بعد — اضغط «حفظ»' : (window.chrome && window.chrome.webview && started ? '⚠️ لم يكتمل الاتصال بويندوز — الملفات تُحفظ في مجلد التنزيلات' : '')); }
+function updateStatus() { $('#stat').textContent = `${Object.keys(doc.nodes).length} عنصر • ${Object.keys(doc.edges).length} رابط • ${Object.keys(doc.assets).length} صورة`; const fp = $('#filepath'); fp.innerHTML = currentPath ? '' + fmtPath(currentPath) : (API.py ? 'غير محفوظة بعد — اضغط «حفظ»' : (window.chrome && window.chrome.webview && started ? 'لم يكتمل الاتصال بويندوز — الملفات تُحفظ في مجلد التنزيلات' : '')); }
 $('#filepath').addEventListener('click', () => { if (API.py) { if (currentPath) API.py.show_in_folder(currentPath); else API.py.open_maps_folder(); } });
 
 /* ---------------- الإجراءات ---------------- */
@@ -1689,6 +2170,10 @@ async function runAct(a, btn, at) {
     flipX: () => setNode(x => { if (x.img) x.img.flipX = !x.img.flipX; }), flipY: () => setNode(x => { if (x.img) x.img.flipY = !x.img.flipY; }),
     rot90: () => setNode(x => { x.rot = (((x.rot || 0) + 90 + 180) % 360) - 180; }), rot0: () => setNode(x => { x.rot = 0; }),
     natural: async () => { for (const id of sel) { const x = doc.nodes[id]; if (!x.img) continue; const im = await loadImg(doc.assets[x.img.asset]); const m = Math.min(1, 600 / Math.max(im.naturalWidth, im.naturalHeight)); setNode(y => { if (y.id === x.id) { y.w = Math.round(im.naturalWidth * m); y.h = Math.round(im.naturalHeight * m); } }); } },
+    cropMode: () => { if (!n) return; crop === n.id ? endCrop() : startCrop(n); }, cropReset: () => setNode(x => { const t = cropTarget(x); if (t) { t.ox = 0; t.oy = 0; t.zoom = 1; } }),
+    bgImg: async () => { if (!n) return; const src0 = await pickOneImage(); if (!src0) return; const { src } = await prepImage(src0); const aid = Object.keys(doc.assets).find(k => doc.assets[k] === src) || uid(); doc.assets[aid] = src; setNode(x => { x.bgimg = { asset: aid, ox: 0, oy: 0, zoom: 1, dim: x.text ? .25 : 0 }; if (x.text && !(x.style && x.style.color)) { x.style = x.style || {}; x.style.color = '#ffffff'; } if (x.type !== 'note' && !x.fixW) { x.fixW = true; x.w = Math.max(x.w, 200); x.fixH = x.h = Math.max(x.h, 150); } }); renderLib(); },
+    bgImgDel: () => setNode(x => { delete x.bgimg; }),
+    present: () => startPresent(), frameHere: () => addFramedImage('circle', at),
     replaceImg: () => replaceImage(), saveImg: async () => { if (n && n.img) { const d = doc.assets[n.img.asset]; const ext = (d.match(/^data:image\/(\w+)/) || [, 'png'])[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg'); const p = await API.saveImage(d, 'صورة.' + ext, ext); if (!isErr(p) && p) savedToast(p, 'تم حفظ الصورة ✓', true); } },
     recent: recentDialog, mapsFolder: () => API.py ? API.py.open_maps_folder() : toast('هذه الميزة تعمل في نسخة ويندوز'),
     noIcon: () => setNode(x => { delete x.icon; }), resetStyle: () => setNode(x => { x.style = {}; delete x.fixW; delete x.fixH; }), autoSize: () => setNode(x => { delete x.fixW; delete x.fixH; }),
@@ -1696,6 +2181,19 @@ async function runAct(a, btn, at) {
     bgReset: () => setDoc(x => x.bgColor = null), openLink: () => n && n.link && (API.py ? API.py.open_url(n.link) : window.open(n.link, '_blank')),
   };
   if (A[a]) await A[a]();
+}
+async function pickOneImage() {
+  if (API.py) { const l = await API.py.pick_images(false); return l && l[0]; }
+  return await new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = async () => res(i.files[0] ? await readFileAsDataURL(i.files[0]) : null); i.click(); });
+}
+async function addFramedImage(mask, at, metal) {
+  const src0 = await pickOneImage(); if (!src0) return;
+  const { src, w, h } = await prepImage(src0);
+  const aid = Object.keys(doc.assets).find(k => doc.assets[k] === src) || uid(); doc.assets[aid] = src;
+  const c = at || viewCenter(), b = snap(), sq = ['circle', 'star', 'heart', 'hexagon', 'octagon', 'diamond', 'blob', 'cloud'].includes(mask);
+  const m = Math.min(1, 280 / Math.max(w, h));
+  const n = mk('image', { x: c.x, y: c.y, w: sq ? 240 : Math.round(w * m), h: sq ? 240 : Math.round(h * m), img: { asset: aid, mask, fit: 'cover', f: {}, metal: metal || undefined } });
+  commit(b); sel = new Set([n.id]); selEdge = null; refresh(); renderLib(); startCrop(n);
 }
 async function replaceImage() {
   const n = single(); if (!n || !n.img) return;

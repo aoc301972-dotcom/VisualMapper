@@ -16,7 +16,7 @@ import traceback
 import webbrowser
 
 APP_NAME = "رسّام الخرائط"
-APP_VERSION = "1.1.2"
+APP_VERSION = "1.2.0"
 
 
 def resource_path(name):

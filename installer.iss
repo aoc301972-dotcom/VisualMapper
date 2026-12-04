@@ -2,7 +2,7 @@
 [Setup]
 AppId={{7B1E3C52-9A4F-4C8B-9E7D-4D1A6F2B9C11}
 AppName=رسام الخرائط
-AppVersion=1.1.2
+AppVersion=1.2.0
 AppPublisher=VisualMapper
 DefaultDirName={autopf}\VisualMapper
 DefaultGroupName=رسام الخرائط
