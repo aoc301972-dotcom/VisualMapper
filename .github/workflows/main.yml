@@ -17,10 +17,35 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Download Arabic fonts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force fonts | Out-Null
+          Set-Content fonts\readme.txt "Arabic fonts (SIL Open Font License)"
+          $g = "https://github.com/google/fonts/raw/main/ofl"
+          $list = @(
+            @("notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf", "NotoNaskhArabic.ttf"),
+            @("ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf", "IBMPlexSansArabic-Regular.ttf"),
+            @("ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf", "IBMPlexSansArabic-Bold.ttf"),
+            @("amiri/Amiri-Regular.ttf", "Amiri-Regular.ttf"),
+            @("amiri/Amiri-Bold.ttf", "Amiri-Bold.ttf"),
+            @("cairo/Cairo%5Bslnt%2Cwght%5D.ttf", "Cairo.ttf"),
+            @("tajawal/Tajawal-Regular.ttf", "Tajawal-Regular.ttf"),
+            @("tajawal/Tajawal-Bold.ttf", "Tajawal-Bold.ttf"),
+            @("reemkufi/ReemKufi%5Bwght%5D.ttf", "ReemKufi.ttf"),
+            @("arefruqaa/ArefRuqaa-Regular.ttf", "ArefRuqaa-Regular.ttf"),
+            @("arefruqaa/ArefRuqaa-Bold.ttf", "ArefRuqaa-Bold.ttf"),
+            @("lateef/Lateef-Regular.ttf", "Lateef-Regular.ttf")
+          )
+          foreach ($f in $list) {
+            try { Invoke-WebRequest "$g/$($f[0])" -OutFile "fonts\$($f[1])"; Write-Host "OK  $($f[1])" }
+            catch { Write-Host "SKIP $($f[1])" }
+          }
+          Get-ChildItem fonts
       - name: Build exe
         run: >
           pyinstaller --noconfirm --clean --windowed --name VisualMapper
-          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;."
+          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;." --add-data "fonts;fonts"
           --collect-all webview --collect-all clr_loader --collect-all pythonnet
           --hidden-import clr app.py
       - name: Build installer
